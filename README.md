@@ -1,5 +1,7 @@
 # Λογαριασμός ρεύματος → φόρμα σύμβασης
 
+[![tests](https://github.com/alexbouzi/bill-extractor/actions/workflows/tests.yml/badge.svg)](https://github.com/alexbouzi/bill-extractor/actions/workflows/tests.yml)
+
 Ο χρήστης ανεβάζει λογαριασμό ρεύματος (PDF, JPG ή PNG). Ένα γλωσσικό μοντέλο, μέσω API, συμπληρώνει τη φόρμα
 (Ονοματεπώνυμο, Διεύθυνση, ΤΚ, Πόλη, Αριθμός παροχής). Ο χρήστης ελέγχει, διορθώνει και υποβάλλει.
 
@@ -8,9 +10,9 @@
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env      # βάλε τα κλειδιά API μέσα στο .env
-.venv\Scripts\python -m uvicorn app.main:app
+.venv\Scripts\python -m uvicorn app.main:app --port 8001
 ```
-Άνοιξε http://127.0.0.1:8000.
+Άνοιξε http://127.0.0.1:8001 (αν το port είναι πιασμένο από άλλο πρόγραμμα, άλλαξε το νούμερο).
 
 Τα κλειδιά διαβάζονται μόνο από μεταβλητές περιβάλλοντος (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`). Το `.env` δεν μπαίνει στο git.
 Το μοντέλο αλλάζει με το `EXTRACTOR_MODEL`, χωρίς αλλαγή κώδικα.

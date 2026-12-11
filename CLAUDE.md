@@ -21,7 +21,7 @@ Read only the file you need; this map says which.
 
 ## Commands
 - Tests (offline, free): `.venv/Scripts/python -m pytest -q`
-- App: `.venv/Scripts/python -m uvicorn app.main:app --reload` → http://127.0.0.1:8000
+- App: `.venv/Scripts/python -m uvicorn app.main:app --reload --port 8001` → http://127.0.0.1:8001
 - Benchmark (live API, costs money): see run-eval skill
 
 ## Rules
