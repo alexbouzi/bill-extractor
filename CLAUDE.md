@@ -23,6 +23,7 @@ Read only the file you need; this map says which.
 | Part B answers / PDF | `docs/PART_B.md` → `python docs/build_pdf.py` |
 | Benchmark, ground truth | `eval/` · skill `.claude/skills/run-eval` |
 | Why things are the way they are | `docs/DECISIONS.md` |
+| Cut LLM cost / tokens | global skill `llm-cost-optimization`; what was applied here: `docs/DECISIONS.md` §15 |
 
 ## Commands
 - Tests (offline, free): `.venv/Scripts/python -m pytest -q`

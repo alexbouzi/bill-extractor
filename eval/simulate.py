@@ -37,7 +37,7 @@ def flagged(b: dict) -> set:
 def run(name: str, primary: str, escalate: str | None, check: str | None, data: dict) -> dict:
     files = sorted(set.intersection(*(set(data[m]) for m in filter(None, (primary, escalate, check)))))
     res = {"name": name, "bills": len(files), "escalated": 0, "wrong": 0, "critical": 0, "silent": 0,
-           "eur": 0.0, "eur_2027": 0.0, "lat": 0.0}
+           "eur": 0.0, "eur_2027": 0.0, "lat": 0.0, "full_ok": 0}
     for f in files:
         p = data[primary][f]
         calls = [primary]
@@ -52,6 +52,7 @@ def run(name: str, primary: str, escalate: str | None, check: str | None, data: 
             calls.append(escalate)
             lat += final["response_time_ms"]
             res["escalated"] += 1
+        res["full_ok"] += all(final["correct"].values())
         for field, ok in final["correct"].items():
             if not ok:
                 res["wrong"] += 1
@@ -63,6 +64,7 @@ def run(name: str, primary: str, escalate: str | None, check: str | None, data: 
             res["eur_2027"] += eur * PRICE_2027.get(m, 1.0)
         res["lat"] += lat
     n = res["bills"] or 1
+    res["eur_per_ok"] = res["eur"] / res["full_ok"] if res["full_ok"] else float("nan")  # cost per successful task
     for k in ("eur", "eur_2027", "lat"):
         res[k] /= n
     return res
@@ -88,11 +90,12 @@ def table() -> str:
            f"Αναπαραγωγή στα ίδια {rows[0]['bills']} τεστ από τις αποθηκευμένες απαντήσεις (`python -m eval.simulate`). "
            f"Κρίσιμα πεδία: {', '.join(sorted(CRITICAL_FIELDS))}. Κλιμάκωση όταν η φόρμα έχει ⚠ σε κρίσιμο πεδίο ή κενό πεδίο "
            "(ή, όπου τρέχουν δύο φθηνά μοντέλα, όταν διαφωνούν σε κρίσιμο πεδίο).", "",
-           "| Στρατηγική | Λάθος πεδία | Κρίσιμα | Σιωπηλά | Κλιμακώσεις | Χρόνος (μέσος) | € / λογαριασμό | € / μήνα | € / μήνα από 1/1/27 |",
-           "|---|---|---|---|---|---|---|---|---|"]
+           "| Στρατηγική | Λάθος πεδία | Κρίσιμα | Σιωπηλά | Κλιμακώσεις | Χρόνος (μέσος) | Πλήρως σωστοί | € / λογαριασμό | € / σωστό λογαριασμό | € / μήνα | € / μήνα από 1/1/27 |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         out.append(f"| {r['name']} | {r['wrong']} | {r['critical']} | {r['silent']} | {r['escalated']}/{r['bills']} "
-                   f"| {r['lat'] / 1000:.1f} s | {r['eur']:.5f} | {r['eur'] * BILLS_PER_MONTH:.0f} "
+                   f"| {r['lat'] / 1000:.1f} s | {r['full_ok']}/{r['bills']} | {r['eur']:.5f} | {r['eur_per_ok']:.5f} "
+                   f"| {r['eur'] * BILLS_PER_MONTH:.0f} "
                    f"| {r['eur_2027'] * BILLS_PER_MONTH:.0f} |")
     return "\n".join(out) + "\n"
 

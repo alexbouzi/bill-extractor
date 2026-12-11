@@ -24,6 +24,8 @@ def load() -> list[dict]:
     runs = []
     for path in sorted(RESULTS.glob("*.json")):
         r = json.loads(path.read_text(encoding="utf-8"))
+        if "max_edge_px" not in r:  # e.g. final_3_bills.json, not a benchmark run
+            continue
         r["set"] = r.get("test_set", "samples")
         runs.append(r)
     return runs
@@ -56,6 +58,9 @@ def stats(run: dict) -> dict:
         "errors": len(run["bills"]) - len(ok),
         "lat_med": statistics.median(lat) / 1000, "lat_max": max(lat) / 1000,
         "eur": eur,
+        "spend": run["totals"]["eur"],
+        "full_ok": sum(all(b["correct"].values()) for b in ok),
+        "bills": len(run["bills"]),
     }
 
 
@@ -75,10 +80,11 @@ def main():
            "", "**Σιωπηλά λάθη** = λάθος πεδίο χωρίς κίτρινη προειδοποίηση στη φόρμα: ο υπάλληλος δεν έχει λόγο να το ελέγξει. "
            "Τα λάθη με προειδοποίηση τα πιάνει ο άνθρωπος.", "",
            "## Συνολικά", "",
-           "| Μοντέλο | " + " | ".join(SETS.values()) + " | Κρίσιμα λάθη | Σιωπηλά λάθη | Σφάλματα API | Χρόνος (διάμεσος / μέγ.) | € / λογαριασμό | € / μήνα |",
-           "|---|" + "---|" * (len(SETS) + 6)]
+           "| Μοντέλο | " + " | ".join(SETS.values()) + " | Κρίσιμα λάθη | Σιωπηλά λάθη | Σφάλματα API | Χρόνος (διάμεσος / μέγ.) | Πλήρως σωστοί λογαριασμοί | € / λογαριασμό | € / σωστό λογαριασμό | € / μήνα |",
+           "|---|" + "---|" * (len(SETS) + 8)]
     for m in models:
         cells, silent, critical, errors, lats, eurs = [], 0, 0, 0, [], []
+        spend = full_ok = bills = 0
         for s in SETS:
             r = by.get((m, s))
             if not r:
@@ -89,6 +95,7 @@ def main():
             silent += st["silent"]
             critical += st["critical"]
             errors += st["errors"]
+            spend, full_ok, bills = spend + st["spend"], full_ok + st["full_ok"], bills + st["bills"]
             lats.append((st["lat_med"], st["lat_max"]))
             if st["eur"]:
                 eurs.append(st["eur"])
@@ -97,9 +104,12 @@ def main():
         mx = max(y for _, y in lats)
         note = f" ({PRICE_NOTES[m]})" if m in PRICE_NOTES else ""
         out.append(f"| `{m}` | " + " | ".join(cells) +
-                   f" | {critical} | {silent} | {errors} | {med:.1f} / {mx:.1f} s | {eur:.5f} | {eur * BILLS_PER_MONTH:.0f}{note} |")
+                   f" | {critical} | {silent} | {errors} | {med:.1f} / {mx:.1f} s | {full_ok}/{bills} | {eur:.5f} "
+                   f"| {spend / full_ok if full_ok else float('nan'):.5f} | {eur * BILLS_PER_MONTH:.0f}{note} |")
     out += ["", f"Κρίσιμα πεδία: {', '.join(sorted(CRITICAL_FIELDS))} (λάθος μετρητής, ακίνητο ή πρόσωπο στη σύμβαση). "
-            "Σιωπηλά: λάθος πεδίο χωρίς προειδοποίηση στη φόρμα.", ""]
+            "Σιωπηλά: λάθος πεδίο χωρίς προειδοποίηση στη φόρμα. "
+            "€ / σωστό λογαριασμό = όλο το κόστος των τεστ / λογαριασμοί με 5/5 σωστά (κόστος ανά επιτυχημένη εργασία). "
+            "Δεν περιλαμβάνει το κόστος του λάθους (διόρθωση ή λάθος σύμβαση): γι' αυτό τα κρίσιμα λάθη μετράνε πρώτα.", ""]
 
     truth = json.loads((ROOT / "eval" / "ground_truth.json").read_text(encoding="utf-8"))
     out += ["## Λάθη αναλυτικά", "",
