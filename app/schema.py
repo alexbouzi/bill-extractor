@@ -13,7 +13,8 @@ class BillFields(BaseModel):
     full_name: str = Field(description="Account holder")
     supply_street: str = Field(description="Street and number of the supplied property")
     supply_postal_code: str
-    supply_city: str
+    supply_city: str = Field(description="Broader city/prefecture printed for the supply, if any")
+    supply_area: str = Field(description="Most specific town/area printed for the supply")
     mailing_street: str = Field(description="Street and number of the correspondence address")
     mailing_postal_code: str
     mailing_city: str

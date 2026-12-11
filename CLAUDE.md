@@ -6,7 +6,7 @@ Read only the file you need; this map says which.
 ## Where things are
 | Need to change… | File |
 |---|---|
-| What the model is told | `app/prompts/extract_v1.md` (new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`) |
+| What the model is told | `app/prompts/extract_v2.md` (current; new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`) |
 | Fields returned by the model | `app/schema.py` (`BillFields`) |
 | Model call for Claude / Gemini | `app/providers/claude_provider.py`, `app/providers/gemini_provider.py` |
 | Add a model or provider | skill `.claude/skills/add-provider` |

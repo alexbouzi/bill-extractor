@@ -19,11 +19,11 @@
   },
   "logariasmos_3.pdf": {
     "provider": "Protergia",
-    "_trap": "supply line says ΘΕΣΣΑΛΟΝΙΚΗΣ, mailing says ΚΑΛΑΜΑΡΙΑ (Δήμος Καλαμαριάς on p.2); supply number printed as 221849307-02 5",
+    "_trap": "supply line says ΘΕΣΣΑΛΟΝΙΚΗΣ, mailing says ΚΑΛΑΜΑΡΙΑ (Δήμος Καλαμαριάς on p.2); form field is Πόλη / Περιοχή; supply number printed as 221849307-02 5",
     "full_name": ["ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ"],
     "street": ["ΜΑΚΕΔΟΝΙΑΣ 41"],
     "postal_code": ["55134"],
-    "city": ["ΚΑΛΑΜΑΡΙΑ"],
+    "city": ["ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ"],
     "supply_number": ["221849307025"]
   }
 }

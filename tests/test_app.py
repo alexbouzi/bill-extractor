@@ -15,7 +15,7 @@ SAMPLES = Path(__file__).resolve().parent.parent / "samples"
 
 NRG = BillFields(
     full_name="ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ", supply_street="ΣΜΥΡΝΗΣ 22", supply_postal_code="13561",
-    supply_city="ΑΓ.ΑΝΑΡΓΥΡΟΙ", mailing_street="ΣΜΥΡΝΗΣ 14", mailing_postal_code="13561",
+    supply_city="", supply_area="ΑΓ.ΑΝΑΡΓΥΡΟΙ", mailing_street="ΣΜΥΡΝΗΣ 14", mailing_postal_code="13561",
     mailing_city="ΑΓ.ΑΝΑΡΓΥΡΟΙ", supply_number="1-07214837-09")
 
 
@@ -40,10 +40,28 @@ def test_supply_address_wins_and_difference_is_flagged():
 
 
 def test_mailing_used_when_supply_missing():
-    f = NRG.model_copy(update={"supply_street": "", "supply_city": "", "supply_postal_code": ""})
+    f = NRG.model_copy(update={"supply_street": "", "supply_area": "", "supply_postal_code": ""})
     form, warnings = build_form(f)
     assert form["street"] == "ΣΜΥΡΝΗΣ 14"
     assert any("Δεν βρέθηκε διεύθυνση παροχής" in w["message"] for w in warnings)
+
+
+@pytest.mark.parametrize("city,area,expected", [
+    ("ΘΕΣΣΑΛΟΝΙΚΗ", "ΚΑΛΑΜΑΡΙΑ", "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ"),
+    ("", "ΑΘΗΝΑ", "ΑΘΗΝΑ"),
+    ("ΑΘΗΝΑ", "Αθήνα", "ΑΘΗΝΑ"),   # same place, different spelling: no duplicate
+    ("ΘΕΣΣΑΛΟΝΙΚΗ", "ΘΕΣΣΑΛΟΝΙΚΗΣ", "ΘΕΣΣΑΛΟΝΙΚΗ"),  # genitive
+])
+def test_city_area(city, area, expected):
+    from app.validate import format_city
+    assert format_city(city, area) == expected
+
+
+def test_city_area_matches_mailing_without_warning():
+    f = NRG.model_copy(update={"supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ", "supply_area": "ΚΑΛΑΜΑΡΙΑ", "mailing_city": "ΚΑΛΑΜΑΡΙΑ"})
+    form, warnings = build_form(f)
+    assert form["city"] == "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ"
+    assert not any(w["field"] == "city" for w in warnings)
 
 
 # --- preprocess -------------------------------------------------------------
@@ -106,3 +124,33 @@ def test_submit_rejects_bad_postal_code(client):
 def test_unsupported_upload(client):
     r = client.post("/api/extract", files={"file": ("x.gif", b"GIF89a", "image/gif")})
     assert r.status_code == 415
+
+
+def test_fallback_model_answers_when_primary_fails(monkeypatch):
+    from app.providers import ExtractionError
+
+    class Down:
+        model = "down"
+
+        def extract(self, images, prompt):
+            raise ExtractionError("503")
+
+    monkeypatch.setattr(pipeline, "get_provider", lambda m: Down() if m == "primary" else FakeProvider())
+    r = pipeline.run((SAMPLES / "logariasmos_2.pdf").read_bytes(), "primary", 800, fallback_model="backup")
+    assert r["meta"]["model"] == "backup"
+    assert r["meta"]["primary_error"] == "503"
+    assert r["form"]["street"] == "ΣΜΥΡΝΗΣ 22"
+
+
+def test_same_address_two_place_names_are_combined():
+    f = NRG.model_copy(update={"supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41", "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+                               "supply_postal_code": "55134", "mailing_postal_code": "55134",
+                               "supply_city": "", "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ", "mailing_city": "ΚΑΛΑΜΑΡΙΑ"})
+    form, warnings = build_form(f)
+    assert form["city"] == "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ"
+    assert not any(w["field"] == "city" for w in warnings)
+
+
+def test_abbreviation_is_not_duplicated():
+    from app.validate import format_city
+    assert format_city("ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ", "ΑΓ.ΑΝΑΡΓΥΡΟΙ") == "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ"

@@ -35,9 +35,9 @@ def extract(file: UploadFile = File(...)):
     if len(data) > MAX_BYTES:
         raise HTTPException(413, "Το αρχείο ξεπερνά τα 10 MB.")
     model = os.getenv("EXTRACTOR_MODEL", "claude-haiku-5-5")
-    max_edge = int(os.getenv("MAX_IMAGE_EDGE", "1568"))
+    max_edge = int(os.getenv("MAX_IMAGE_EDGE", "1000"))
     try:
-        return pipeline.run(data, model, max_edge)
+        return pipeline.run(data, model, max_edge, os.getenv("EXTRACTOR_FALLBACK_MODEL") or None)
     except UnsupportedFile as e:
         raise HTTPException(415, str(e))
     except ExtractionError as e:

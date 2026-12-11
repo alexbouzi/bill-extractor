@@ -1,9 +1,18 @@
 {
-  "usd_to_eur": {"rate": null, "date": null, "source": "ECB euro reference rate (1 EUR = X USD, inverted)"},
+  "usd_to_eur": {"rate": 0.921234, "date": "2026-12-10",
+                 "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"},
   "models": {
     "claude-haiku-5-5": {"input_usd_per_mtok": 0.10, "output_usd_per_mtok": 0.50,
-                         "source": "https://platform.claude.com/docs/en/about-claude/pricing", "checked": null},
+                         "source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+                         "checked": "2026-12-11"},
     "claude-sonnet-5-5": {"input_usd_per_mtok": 2.00, "output_usd_per_mtok": 10.00,
-                          "source": "https://platform.claude.com/docs/en/about-claude/pricing", "checked": null}
+                          "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+                          "checked": "2026-12-11"},
+    "gemini-3.5-flash-lite": {"input_usd_per_mtok": 0.30, "output_usd_per_mtok": 2.50,
+                              "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+                              "checked": "2026-12-11"},
+    "gemini-3.8-flash": {"input_usd_per_mtok": 0.75, "output_usd_per_mtok": 3.75,
+                         "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+                         "checked": "2026-12-11"}
   }
 }

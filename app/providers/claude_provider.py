@@ -8,6 +8,8 @@ import anthropic
 from app.providers.base import ExtractionError, ExtractionResult
 from app.schema import BillFields
 
+TIMEOUT_S = 30.0
+
 # Extraction is simple: keep thinking off and effort low to save output tokens.
 MODEL_SETTINGS = {
     "claude-haiku-5-5": {"thinking": {"type": "disabled"}, "effort": "low"},
@@ -25,7 +27,8 @@ SCHEMA = {
 class ClaudeProvider:
     def __init__(self, model: str):
         self.model = model
-        self.client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+        # Reads ANTHROPIC_API_KEY. The SDK retries 429/5xx/timeouts twice with backoff by itself.
+        self.client = anthropic.Anthropic(timeout=TIMEOUT_S)
         self.settings = MODEL_SETTINGS.get(model, {})
 
     def extract(self, images: list[bytes], prompt: str) -> ExtractionResult:

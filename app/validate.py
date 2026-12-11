@@ -38,6 +38,27 @@ def format_postal_code(raw: str) -> tuple[str, str | None]:
     return raw.strip(), "Ο ΤΚ πρέπει να έχει 5 ψηφία."
 
 
+def _words(s: str) -> list[str]:
+    s = unicodedata.normalize("NFD", s or "")
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").upper()
+    return [w for w in re.split(r"[\s.\-]+", s) if w]
+
+
+def same_place(a: str, b: str) -> bool:
+    """True for spellings of one name, incl. abbreviations: "ΑΓ.ΑΝΑΡΓΥΡΟΙ" == "Άγιοι Ανάργυροι"."""
+    wa, wb = _words(a), _words(b)
+    return bool(wa) and len(wa) == len(wb) and all(x.startswith(y) or y.startswith(x) for x, y in zip(wa, wb))
+
+
+def format_city(city: str, area: str) -> str:
+    """Form field is "Πόλη / Περιοχή": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ" when both are printed, else the one there is."""
+    city, area = city.strip(), area.strip()
+    if city and area:
+        # Same place spelled twice (abbreviation, genitive): keep `city`, which the model normalizes.
+        return city if same_place(city, area) else f"{city} / {area}"
+    return area or city
+
+
 def build_form(f: BillFields) -> tuple[dict, list[dict]]:
     """Map model output to the 5 form fields. Supply address wins over mailing address."""
     warnings: list[dict] = []
@@ -53,9 +74,16 @@ def build_form(f: BillFields) -> tuple[dict, list[dict]]:
         warn("street", f"Η διεύθυνση παροχής ({f.supply_street}) διαφέρει από τη διεύθυνση "
                        f"αλληλογραφίας ({f.mailing_street}). Η σύμβαση γίνεται στη διεύθυνση παροχής.")
 
-    city = f.supply_city or f.mailing_city
-    if f.supply_city and f.mailing_city and norm(f.supply_city) != norm(f.mailing_city):
-        warn("city", f"Η πόλη της παροχής ({f.supply_city}) διαφέρει από την πόλη αλληλογραφίας ({f.mailing_city}).")
+    city = format_city(f.supply_city, f.supply_area) or f.mailing_city
+    names = [p.strip() for p in city.split("/")]
+    if city and f.mailing_city and not any(same_place(n, f.mailing_city) for n in names):
+        same_address = (norm(f.supply_street) == norm(f.mailing_street)
+                        and digits(f.supply_postal_code) == digits(f.mailing_postal_code))
+        if same_address and len(names) == 1:
+            # Same street and ΤΚ printed twice with two place names: both describe the supply.
+            city = format_city(city, f.mailing_city)
+        else:
+            warn("city", f"Η περιοχή της παροχής ({city}) διαφέρει από την περιοχή αλληλογραφίας ({f.mailing_city}).")
 
     postal_code, msg = format_postal_code(f.supply_postal_code or f.mailing_postal_code)
     warn("postal_code", msg)
