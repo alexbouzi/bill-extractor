@@ -18,7 +18,9 @@ copy .env.example .env      # βάλε τα κλειδιά API μέσα στο .
 ## Tests και benchmark
 ```powershell
 .venv\Scripts\python -m pytest -q                      # offline, χωρίς κλήσεις API
-.venv\Scripts\python -m eval.run_benchmark --models claude-haiku-5-5 claude-sonnet-5-5
+.venv\Scripts\python -m eval.run_benchmark --models gemini-3.5-flash-lite claude-haiku-5-5 --max-edge 1000   # χρειάζεται τα PDF στο samples/
+.venv\Scripts\python -m eval.make_variants   # «φωτογραφίες κινητού»
+.venv\Scripts\python -m eval.run_benchmark --set variants --models gemini-3.5-flash-lite --max-edge 1000
 ```
 Τα αποτελέσματα για τους 3 λογαριασμούς (χρόνος, tokens, κόστος και ο υπολογισμός του) είναι στο `results/`.
 

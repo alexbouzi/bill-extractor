@@ -1,8 +1,9 @@
 {
   "model": "gemini-3.5-flash-lite",
+  "test_set": "samples",
   "max_edge_px": 1000,
-  "prompt_version": "extract_v2",
-  "run_at": "2026-12-11T10:40:32+00:00",
+  "prompt_version": "extract_v3",
+  "run_at": "2026-12-11T11:25:59+00:00",
   "bills": [
     {
       "file": "logariasmos_1.pdf",
@@ -23,14 +24,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1954,
-      "input_tokens": 1581,
-      "output_tokens": 152,
+      "response_time_ms": 1291,
+      "input_tokens": 1654,
+      "output_tokens": 150,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0008543,
-        "eur": 0.00078701,
-        "calculation": "1581 × $0.3/1M + 152 × $2.5/1M = $0.000854 × 0.921234 €/$ = €0.000787",
+        "usd": 0.0008712,
+        "eur": 0.00080258,
+        "calculation": "1654 × $0.3/1M + 150 × $2.5/1M = $0.000871 × 0.921234 €/$ = €0.000803",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -48,7 +49,7 @@
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "100527419-036"
       }
     },
     {
@@ -79,14 +80,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1735,
-      "input_tokens": 1593,
+      "response_time_ms": 1126,
+      "input_tokens": 1666,
       "output_tokens": 160,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0008779,
-        "eur": 0.00080875,
-        "calculation": "1593 × $0.3/1M + 160 × $2.5/1M = $0.000878 × 0.921234 €/$ = €0.000809",
+        "usd": 0.0008998,
+        "eur": 0.00082893,
+        "calculation": "1666 × $0.3/1M + 160 × $2.5/1M = $0.000900 × 0.921234 €/$ = €0.000829",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -126,14 +127,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1712,
-      "input_tokens": 1593,
+      "response_time_ms": 1354,
+      "input_tokens": 1666,
       "output_tokens": 181,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0009304,
-        "eur": 0.00085712,
-        "calculation": "1593 × $0.3/1M + 181 × $2.5/1M = $0.000930 × 0.921234 €/$ = €0.000857",
+        "usd": 0.0009523,
+        "eur": 0.00087729,
+        "calculation": "1666 × $0.3/1M + 181 × $2.5/1M = $0.000952 × 0.921234 €/$ = €0.000877",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -157,9 +158,9 @@
   ],
   "totals": {
     "fields_correct": "15/15",
-    "input_tokens": 4767,
-    "output_tokens": 493,
-    "usd": 0.0026626,
-    "eur": 0.00245288
+    "input_tokens": 4986,
+    "output_tokens": 491,
+    "usd": 0.0027233,
+    "eur": 0.0025088
   }
 }

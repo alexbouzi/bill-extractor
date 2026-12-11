@@ -6,6 +6,7 @@ __pycache__/
 data/
 eval/variants/
 # Sample bills: no right to publish them, kept locally
-samples/*.pdf
+samples/*
+!samples/README.md
 # Real bills used for local testing only
 eval/private/

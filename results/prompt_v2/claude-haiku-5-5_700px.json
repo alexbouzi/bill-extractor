@@ -1,0 +1,174 @@
+{
+  "model": "claude-haiku-5-5",
+  "max_edge_px": 700,
+  "prompt_version": "extract_v2",
+  "run_at": "2026-12-11T11:21:38+00:00",
+  "bills": [
+    {
+      "file": "logariasmos_1.pdf",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2003,
+      "input_tokens": 1617,
+      "output_tokens": 190,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002567,
+        "eur": 0.00023648,
+        "calculation": "1617 × $0.1/1M + 190 × $0.5/1M = $0.000257 × 0.921234 €/$ = €0.000236",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      }
+    },
+    {
+      "file": "logariasmos_2.pdf",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1952,
+      "input_tokens": 1617,
+      "output_tokens": 210,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002667,
+        "eur": 0.00024569,
+        "calculation": "1617 × $0.1/1M + 210 × $0.5/1M = $0.000267 × 0.921234 €/$ = €0.000246",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837 09"
+      }
+    },
+    {
+      "file": "logariasmos_3.pdf",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41 50130 ΘΕΣΣΑΛΟΝΙΚΗΣ",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗΣ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2218493075-02 5"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΜΑΚΕΔΟΝΙΑΣ 41 50130 ΘΕΣΣΑΛΟΝΙΚΗΣ) διαφέρει από τη διεύθυνση αλληλογραφίας (ΜΑΚΕΔΟΝΙΑΣ 41). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο αριθμός παροχής έχει 13 ψηφία, ενώ αναμένονται 12."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": false,
+        "postal_code": true,
+        "city": false,
+        "supply_number": false
+      },
+      "correct_count": "2/5",
+      "response_time_ms": 2538,
+      "input_tokens": 1617,
+      "output_tokens": 296,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003097,
+        "eur": 0.00028531,
+        "calculation": "1617 × $0.1/1M + 296 × $0.5/1M = $0.000310 × 0.921234 €/$ = €0.000285",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41 50130 ΘΕΣΣΑΛΟΝΙΚΗΣ",
+        "supply_postal_code": "55134",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
+        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2218493075-02 5"
+      }
+    }
+  ],
+  "totals": {
+    "fields_correct": "12/15",
+    "input_tokens": 4851,
+    "output_tokens": 696,
+    "usd": 0.0008331,
+    "eur": 0.00076748
+  }
+}

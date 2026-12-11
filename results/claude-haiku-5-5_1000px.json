@@ -1,8 +1,9 @@
 {
   "model": "claude-haiku-5-5",
+  "test_set": "samples",
   "max_edge_px": 1000,
-  "prompt_version": "extract_v2",
-  "run_at": "2026-12-11T10:40:58+00:00",
+  "prompt_version": "extract_v3",
+  "run_at": "2026-12-11T11:25:49+00:00",
   "bills": [
     {
       "file": "logariasmos_1.pdf",
@@ -23,14 +24,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2246,
-      "input_tokens": 2067,
+      "response_time_ms": 2032,
+      "input_tokens": 2186,
       "output_tokens": 190,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003017,
-        "eur": 0.00027794,
-        "calculation": "2067 × $0.1/1M + 190 × $0.5/1M = $0.000302 × 0.921234 €/$ = €0.000278",
+        "usd": 0.0003136,
+        "eur": 0.0002889,
+        "calculation": "2186 × $0.1/1M + 190 × $0.5/1M = $0.000314 × 0.921234 €/$ = €0.000289",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -79,14 +80,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2492,
-      "input_tokens": 2103,
+      "response_time_ms": 1825,
+      "input_tokens": 2222,
       "output_tokens": 210,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003153,
-        "eur": 0.00029047,
-        "calculation": "2103 × $0.1/1M + 210 × $0.5/1M = $0.000315 × 0.921234 €/$ = €0.000290",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2222 × $0.1/1M + 210 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -114,7 +115,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
-        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
         "supply_number": "2 21849307-02 5"
       },
       "warnings": [],
@@ -122,18 +123,18 @@
         "full_name": true,
         "street": true,
         "postal_code": true,
-        "city": true,
+        "city": false,
         "supply_number": true
       },
-      "correct_count": "5/5",
-      "response_time_ms": 2309,
-      "input_tokens": 2103,
-      "output_tokens": 263,
+      "correct_count": "4/5",
+      "response_time_ms": 1888,
+      "input_tokens": 2222,
+      "output_tokens": 247,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003418,
-        "eur": 0.00031488,
-        "calculation": "2103 × $0.1/1M + 263 × $0.5/1M = $0.000342 × 0.921234 €/$ = €0.000315",
+        "usd": 0.0003457,
+        "eur": 0.00031847,
+        "calculation": "2222 × $0.1/1M + 247 × $0.5/1M = $0.000346 × 0.921234 €/$ = €0.000318",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -146,7 +147,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
-        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "supply_city": "",
         "supply_area": "ΚΑΛΑΜΑΡΙΑ",
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
@@ -156,10 +157,10 @@
     }
   ],
   "totals": {
-    "fields_correct": "15/15",
-    "input_tokens": 6273,
-    "output_tokens": 663,
-    "usd": 0.0009588,
-    "eur": 0.00088329
+    "fields_correct": "14/15",
+    "input_tokens": 6630,
+    "output_tokens": 647,
+    "usd": 0.0009865,
+    "eur": 0.0009088
   }
 }

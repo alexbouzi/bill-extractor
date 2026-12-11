@@ -162,3 +162,11 @@ def test_same_address_two_place_names_are_combined():
 def test_abbreviation_is_not_duplicated():
     from app.validate import format_city
     assert format_city("ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ", "ΑΓ.ΑΝΑΡΓΥΡΟΙ") == "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ"
+
+
+def test_phone_photo_variants_are_valid_images():
+    from eval.make_variants import VARIANTS, page_image
+    img = page_image(make_pdf(), edge=600)
+    for name, fn in VARIANTS.items():
+        out = fn(img)
+        assert out.mode == "RGB" and min(out.size) > 300, name

@@ -9,7 +9,7 @@ from pathlib import Path
 from app import preprocess, pricing, validate
 from app.providers import ExtractionError, get_provider
 
-PROMPT_VERSION = "extract_v2"
+PROMPT_VERSION = "extract_v3"
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text(encoding="utf-8")
 
 
