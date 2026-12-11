@@ -21,8 +21,9 @@ MODEL_SETTINGS: dict[str, dict] = {
 
 
 class GeminiProvider:
-    def __init__(self, model: str):
+    def __init__(self, model: str, retries: int | None = None):
         self.model = model
+        self.retries = RETRIES if retries is None else retries
         self.client = genai.Client(http_options=types.HttpOptions(timeout=TIMEOUT_MS))  # reads GEMINI_API_KEY
         self.settings = MODEL_SETTINGS.get(model, {})
 
@@ -38,19 +39,19 @@ class GeminiProvider:
         )
 
         # Retry overload/rate-limit errors with backoff (the Anthropic SDK does this itself).
-        for attempt in range(RETRIES + 1):
+        for attempt in range(self.retries + 1):
             start = time.perf_counter()
             try:
                 resp = self.client.models.generate_content(
                     model=self.model, contents=contents, config=config)
                 break
             except errors.APIError as e:
-                if e.code in RETRYABLE and attempt < RETRIES:
+                if e.code in RETRYABLE and attempt < self.retries:
                     time.sleep(2 ** attempt * 2)
                     continue
                 raise ExtractionError(f"Σφάλμα Gemini API {e.code}: {e.message}") from e
             except httpx.HTTPError as e:  # timeouts and network errors
-                if attempt < RETRIES:
+                if attempt < self.retries:
                     continue
                 raise ExtractionError(f"Το Gemini δεν απάντησε: {type(e).__name__}") from e
         latency_ms = round((time.perf_counter() - start) * 1000)  # last (successful) attempt only

@@ -92,7 +92,9 @@ $("file").addEventListener("change", async () => {
     setStatus(data.warnings.length ? "Έλεγξε τα κίτρινα πεδία και υπόβαλε." : "Έλεγξε τα στοιχεία και υπόβαλε.", "ok");
     const c = meta.cost;
     $("meta").textContent = `${meta.model} · ${meta.latency_ms} ms · ${meta.input_tokens} in / ${meta.output_tokens} out tokens`
-      + (c ? ` · $${c.usd.toFixed(5)}` : "");
+      + (c ? ` · €${c.eur.toFixed(5)}` : "")
+      + (meta.escalated.length ? ` · ξαναδιαβάστηκε από ισχυρότερο μοντέλο (${meta.escalated.join(", ")})` : "")
+      + (meta.errors.length ? ` · εφεδρικό μοντέλο (${meta.errors.length} αποτυχία)` : "");
   } catch (e) {
     setStatus("Η αυτόματη ανάγνωση απέτυχε. Συμπλήρωσε τα πεδία με το χέρι. (" + e.message + ")", "error");
   }

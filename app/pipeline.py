@@ -1,8 +1,10 @@
 """One extraction, used by both the web app and the benchmark (so we measure the real path).
 
-Page 1 only; if a form field is still empty and the PDF has more pages, retry once with all pages.
-If the primary model fails (after its own retries), an optional fallback model from another
-provider is tried, so one provider's outage does not stop the office.
+1. Page 1 only; if a form field is still empty and the PDF has more pages, retry once with all pages.
+2. Availability: if the model fails (after its retries), the next model of the fallback chain answers,
+   so one model's overload or one provider's outage does not stop the office.
+3. Accuracy at low cost: a cheap model answers first; only if its form looks risky (warning on a
+   critical field, empty field) the escalation model reads the bill again. See eval/simulate.py.
 """
 from pathlib import Path
 
@@ -11,10 +13,11 @@ from app.providers import ExtractionError, get_provider
 
 PROMPT_VERSION = "extract_v3"
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text(encoding="utf-8")
+FAST_FAIL_RETRIES = 1  # when another model is waiting, do not keep the user waiting on retries
 
 
-def _extract(data: bytes, model: str, max_edge: int) -> tuple[list, dict, list]:
-    provider = get_provider(model)
+def _extract(data: bytes, model: str, max_edge: int, retries: int | None = None) -> tuple[list, dict, list]:
+    provider = get_provider(model, retries)
     result = provider.extract(preprocess.to_images(data, max_edge, pages="first"), PROMPT)
     form, warnings = validate.build_form(result.fields)
     calls = [result]
@@ -26,33 +29,69 @@ def _extract(data: bytes, model: str, max_edge: int) -> tuple[list, dict, list]:
     return calls, form, warnings
 
 
-def run(data: bytes, model: str, max_edge: int = 1568, fallback_model: str | None = None) -> dict:
-    primary_error = None
-    try:
-        calls, form, warnings = _extract(data, model, max_edge)
-    except ExtractionError as e:
-        if not fallback_model:
-            raise
-        primary_error = str(e)
-        model = fallback_model
-        calls, form, warnings = _extract(data, model, max_edge)
+def _first_that_answers(data: bytes, models: list[str], max_edge: int, errors: list[str]):
+    for i, model in enumerate(models):
+        retries = FAST_FAIL_RETRIES if i < len(models) - 1 else None
+        try:
+            return (model, *_extract(data, model, max_edge, retries))
+        except ExtractionError as e:
+            errors.append(f"{model}: {e}")
+    raise ExtractionError(" | ".join(errors))
 
-    input_tokens = sum(c.input_tokens for c in calls)
-    output_tokens = sum(c.output_tokens for c in calls)
+
+def _as_list(models) -> list[str]:
+    if isinstance(models, str):
+        models = models.split(",")
+    return [m.strip() for m in models or [] if m and m.strip()]
+
+
+def _total_cost(calls: list) -> dict | None:
+    parts = [pricing.cost(c.model, c.input_tokens, c.output_tokens) for c in calls]
+    parts = [p for p in parts if p]
+    if not parts:
+        return None
+    if len(parts) == 1:
+        return parts[0]
+    usd = sum(p["usd"] for p in parts)
+    eur = sum(p["eur"] or 0 for p in parts)
+    return {"usd": round(usd, 8), "eur": round(eur, 8),
+            "calculation": " + ".join(f"({p['calculation']})" for p in parts) + f" = €{eur:.6f}",
+            "parts": parts}
+
+
+def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escalation_model: str | None = None) -> dict:
+    errors: list[str] = []
+    chain = [model] + [m for m in _as_list(fallback_models) if m != model]
+    used, calls, form, warnings = _first_that_answers(data, chain, max_edge, errors)
+
+    reasons, escalation_error = [], None
+    if escalation_model and used != escalation_model:
+        reasons = validate.needs_escalation(form, warnings)
+        if reasons:
+            try:
+                esc_calls, form, warnings = _extract(data, escalation_model, max_edge)
+                calls += esc_calls
+                used = escalation_model
+            except ExtractionError as e:
+                escalation_error = str(e)  # keep the cheap answer; the warnings are still shown
+
     return {
         "form": form,
         "warnings": warnings,
         "extracted": calls[-1].fields.model_dump(),
         "meta": {
-            "model": model,
-            "primary_error": primary_error,  # set only when the fallback answered
+            "model": used,
+            "models_called": [c.model for c in calls],
+            "errors": errors,  # models that failed before one answered
+            "escalated": reasons,  # why the stronger model was asked, empty if not
+            "escalation_error": escalation_error,
             "prompt_version": PROMPT_VERSION,
             "max_edge_px": max_edge,
             "calls": len(calls),
             "latency_ms": sum(c.latency_ms for c in calls),
-            "input_tokens": input_tokens,
-            "output_tokens": output_tokens,
-            "cost": pricing.cost(model, input_tokens, output_tokens),
+            "input_tokens": sum(c.input_tokens for c in calls),
+            "output_tokens": sum(c.output_tokens for c in calls),
+            "cost": _total_cost(calls),
             "extra": [c.extra for c in calls if c.extra],
         },
     }

@@ -88,8 +88,15 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
         print(f"{model} {max_edge}px {name}: {bills[-1]['correct_count']} "
               f"{m['latency_ms']}ms in={m['input_tokens']} out={m['output_tokens']}")
     if test_set == "private":
-        # Results may be published: keep scores and costs, drop personal data.
+        # Full answers stay on this machine (gitignored) for offline analysis.
+        local = ROOT / "eval" / "private" / "results"
+        local.mkdir(exist_ok=True)
+        (local / f"{model}_{max_edge}px.json").write_text(json.dumps(bills, ensure_ascii=False, indent=2), encoding="utf-8")
+        # Published results: scores, costs and which fields were flagged; no personal data.
+        bills = [dict(b) for b in bills]
         for b in bills:
+            if "warnings" in b:
+                b["warning_fields"] = sorted({w["field"] for w in b["warnings"]})
             for k in ("form", "warnings", "extracted_raw"):
                 b.pop(k, None)
     return {

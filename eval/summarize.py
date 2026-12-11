@@ -7,6 +7,9 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+from app.validate import CRITICAL_FIELDS
+from eval import simulate
+
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 BILLS_PER_MONTH = 30_000  # ~1,000 bills/day, the volume in the brief
@@ -26,22 +29,30 @@ def load() -> list[dict]:
     return runs
 
 
+def flagged_fields(b: dict) -> set | None:
+    if "warnings" in b:
+        return {w["field"] for w in b["warnings"]}
+    if "warning_fields" in b:  # real photos: only field names are published
+        return set(b["warning_fields"])
+    return None
+
+
 def stats(run: dict) -> dict:
     ok = [b for b in run["bills"] if "error" not in b]
-    wrong = silent = 0
+    wrong = silent = critical = 0
     for b in ok:
-        flagged = {w["field"] for w in b.get("warnings", [])}
+        flagged = flagged_fields(b)
         for f, good in b["correct"].items():
             if not good:
                 wrong += 1
-                # private results drop warnings (personal data), so silent errors are unknown there
-                silent += "warnings" in b and f not in flagged
+                critical += f in CRITICAL_FIELDS
+                silent += flagged is not None and f not in flagged
     lat = [b["response_time_ms"] for b in ok] or [0]
     eur = run["totals"]["eur"] / len(ok) if ok else 0
     return {
         "correct": sum(sum(b["correct"].values()) for b in ok),
         "total": len(run["bills"]) * len(FIELDS),
-        "silent": silent if run["set"] != "private" else None,
+        "silent": silent, "critical": critical,
         "errors": len(run["bills"]) - len(ok),
         "lat_med": statistics.median(lat) / 1000, "lat_max": max(lat) / 1000,
         "eur": eur,
@@ -64,10 +75,10 @@ def main():
            "", "**Σιωπηλά λάθη** = λάθος πεδίο χωρίς κίτρινη προειδοποίηση στη φόρμα: ο υπάλληλος δεν έχει λόγο να το ελέγξει. "
            "Τα λάθη με προειδοποίηση τα πιάνει ο άνθρωπος.", "",
            "## Συνολικά", "",
-           "| Μοντέλο | " + " | ".join(SETS.values()) + " | Σιωπηλά λάθη* | Σφάλματα API | Χρόνος (διάμεσος / μέγ.) | € / λογαριασμό | € / μήνα |",
-           "|---|" + "---|" * (len(SETS) + 5)]
+           "| Μοντέλο | " + " | ".join(SETS.values()) + " | Κρίσιμα λάθη | Σιωπηλά λάθη | Σφάλματα API | Χρόνος (διάμεσος / μέγ.) | € / λογαριασμό | € / μήνα |",
+           "|---|" + "---|" * (len(SETS) + 6)]
     for m in models:
-        cells, silent, errors, lats, eurs = [], 0, 0, [], []
+        cells, silent, critical, errors, lats, eurs = [], 0, 0, 0, [], []
         for s in SETS:
             r = by.get((m, s))
             if not r:
@@ -75,7 +86,8 @@ def main():
                 continue
             st = stats(r)
             cells.append(pct(st["correct"], st["total"]))
-            silent += st["silent"] or 0
+            silent += st["silent"]
+            critical += st["critical"]
             errors += st["errors"]
             lats.append((st["lat_med"], st["lat_max"]))
             if st["eur"]:
@@ -85,8 +97,31 @@ def main():
         mx = max(y for _, y in lats)
         note = f" ({PRICE_NOTES[m]})" if m in PRICE_NOTES else ""
         out.append(f"| `{m}` | " + " | ".join(cells) +
-                   f" | {silent} | {errors} | {med:.1f} / {mx:.1f} s | {eur:.5f} | {eur * BILLS_PER_MONTH:.0f}{note} |")
-    out += ["", "\\* Στα PDF και στις συνθετικές φωτογραφίες (στις πραγματικές δεν κρατάμε τις προειδοποιήσεις, γιατί έχουν προσωπικά δεδομένα).", ""]
+                   f" | {critical} | {silent} | {errors} | {med:.1f} / {mx:.1f} s | {eur:.5f} | {eur * BILLS_PER_MONTH:.0f}{note} |")
+    out += ["", f"Κρίσιμα πεδία: {', '.join(sorted(CRITICAL_FIELDS))} (λάθος μετρητής, ακίνητο ή πρόσωπο στη σύμβαση). "
+            "Σιωπηλά: λάθος πεδίο χωρίς προειδοποίηση στη φόρμα.", ""]
+
+    truth = json.loads((ROOT / "eval" / "ground_truth.json").read_text(encoding="utf-8"))
+    out += ["## Λάθη αναλυτικά", "",
+            "⚠ = η φόρμα έδειξε προειδοποίηση στο πεδίο. Στις πραγματικές φωτογραφίες δείχνουμε μόνο το πεδίο (προσωπικά δεδομένα).", "",
+            "| Μοντέλο | Τεστ | Πεδίο | Έγραψε | Σωστό | Προειδοποίηση |", "|---|---|---|---|---|---|"]
+    for m in models:
+        for s in SETS:
+            for b in by.get((m, s), {}).get("bills", []):
+                flagged = flagged_fields(b)
+                for f, good in b.get("correct", {}).items():
+                    if good:
+                        continue
+                    key = b["file"].split("__")[0] + ".pdf" if "__" in b["file"] else b["file"]
+                    got = b["form"][f] if "form" in b else "—"
+                    exp = truth[key][f][0] if key in truth else "—"
+                    mark = "—" if flagged is None else ("⚠" if f in flagged else "**σιωπηλό**")
+                    out.append(f"| `{m}` | {SETS[s].split(' (')[0]}: {b['file']} | {FIELDS[f]} | {got or '(κενό)'} | {exp} | {mark} |")
+    out.append("")
+    try:
+        out += [simulate.table()]
+    except (FileNotFoundError, KeyError) as e:  # e.g. a fresh clone without local real-photo answers
+        out += [f"(Η προσομοίωση στρατηγικών χρειάζεται όλα τα αποτελέσματα: {e})", ""]
 
     out += ["## Ποιο πεδίο χάνει κάθε μοντέλο (όλα τα τεστ μαζί)", "",
             "| Μοντέλο | " + " | ".join(FIELDS.values()) + " |", "|---|" + "---|" * len(FIELDS)]

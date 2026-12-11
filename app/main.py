@@ -37,7 +37,9 @@ def extract(file: UploadFile = File(...)):
     model = os.getenv("EXTRACTOR_MODEL", "gemini-3.5-flash-lite")
     max_edge = int(os.getenv("MAX_IMAGE_EDGE", "1000"))
     try:
-        return pipeline.run(data, model, max_edge, os.getenv("EXTRACTOR_FALLBACK_MODEL") or None)
+        return pipeline.run(data, model, max_edge,
+                            fallback_models=os.getenv("EXTRACTOR_FALLBACK_MODEL", ""),
+                            escalation_model=os.getenv("EXTRACTOR_ESCALATION_MODEL") or None)
     except UnsupportedFile as e:
         raise HTTPException(415, str(e))
     except ExtractionError as e:

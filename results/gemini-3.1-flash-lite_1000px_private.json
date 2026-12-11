@@ -3,7 +3,7 @@
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T13:20:04+00:00",
+  "run_at": "2026-12-11T14:11:32+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
@@ -16,7 +16,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1422,
+      "response_time_ms": 1843,
       "input_tokens": 1674,
       "output_tokens": 186,
       "api_calls": 1,
@@ -31,7 +31,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0639.JPEG",
@@ -44,7 +45,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1137,
+      "response_time_ms": 1615,
       "input_tokens": 1674,
       "output_tokens": 165,
       "api_calls": 1,
@@ -59,7 +60,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0640.JPEG",
@@ -72,7 +74,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1447,
+      "response_time_ms": 1499,
       "input_tokens": 1674,
       "output_tokens": 165,
       "api_calls": 1,
@@ -87,7 +89,10 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0641.JPEG",
@@ -100,14 +105,14 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1415,
+      "response_time_ms": 2401,
       "input_tokens": 1674,
-      "output_tokens": 170,
+      "output_tokens": 171,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0006735,
-        "eur": 0.00062045,
-        "calculation": "1674 × $0.25/1M + 170 × $1.5/1M = $0.000674 × 0.921234 €/$ = €0.000620",
+        "usd": 0.000675,
+        "eur": 0.00062183,
+        "calculation": "1674 × $0.25/1M + 171 × $1.5/1M = $0.000675 × 0.921234 €/$ = €0.000622",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; preview model)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -115,14 +120,15 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     }
   ],
   "totals": {
     "fields_correct": "20/20",
     "input_tokens": 6696,
-    "output_tokens": 686,
-    "usd": 0.002703,
-    "eur": 0.00249009
+    "output_tokens": 687,
+    "usd": 0.0027045,
+    "eur": 0.00249147
   }
 }

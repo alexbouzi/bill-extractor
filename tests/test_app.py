@@ -103,7 +103,7 @@ class FakeProvider:
 
 @pytest.fixture
 def client(monkeypatch, tmp_path):
-    monkeypatch.setattr(pipeline, "get_provider", lambda model: FakeProvider())
+    monkeypatch.setattr(pipeline, "get_provider", lambda model, retries=None: FakeProvider())
     monkeypatch.setenv("DB_PATH", str(tmp_path / "t.db"))
     from app.main import app
     return TestClient(app)
@@ -143,11 +143,19 @@ def test_fallback_model_answers_when_primary_fails(monkeypatch):
         def extract(self, images, prompt):
             raise ExtractionError("503")
 
-    monkeypatch.setattr(pipeline, "get_provider", lambda m: Down() if m == "primary" else FakeProvider())
-    r = pipeline.run(make_pdf(), "primary", 800, fallback_model="backup")
-    assert r["meta"]["model"] == "backup"
-    assert r["meta"]["primary_error"] == "503"
+    seen = []
+
+    def provider(m, retries=None):
+        seen.append((m, retries))
+        return FakeProvider() if m == "third" else Down()
+
+    monkeypatch.setattr(pipeline, "get_provider", provider)
+    r = pipeline.run(make_pdf(), "primary", 800, fallback_models="second, third")
+    assert r["meta"]["model"] == "third"
+    assert len(r["meta"]["errors"]) == 2
     assert r["form"]["street"] == "ΣΜΥΡΝΗΣ 22"
+    # models with a fallback behind them retry once; the last one keeps its default retries
+    assert seen == [("primary", 1), ("second", 1), ("third", None)]
 
 
 def test_same_address_two_place_names_are_combined():
@@ -182,3 +190,36 @@ def test_launcher_finds_free_port_and_missing_key():
         assert run.free_port(port, tries=5) != port
     assert run.missing_key({"EXTRACTOR_MODEL": "gemini-3.5-flash-lite"}) == "GEMINI_API_KEY"
     assert run.missing_key({"EXTRACTOR_MODEL": "claude-haiku-5-5", "ANTHROPIC_API_KEY": "x"}) is None
+
+
+CLEAN = BillFields(
+    full_name="ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ", supply_street="ΛΕΥΚΑΔΟΣ 27", supply_postal_code="11362", supply_city="",
+    supply_area="ΑΘΗΝΑ", mailing_street="ΛΕΥΚΑΔΟΣ 27", mailing_postal_code="11362", mailing_city="ΑΘΗΝΑ",
+    supply_number="1 00527419-03 6")
+
+
+class Fixed:
+    def __init__(self, model, fields):
+        self.model, self.fields = model, fields
+
+    def extract(self, images, prompt):
+        return ExtractionResult(fields=self.fields, model=self.model, input_tokens=10, output_tokens=1, latency_ms=1)
+
+
+@pytest.mark.parametrize("cheap,escalates", [(CLEAN, False), (NRG, True)])
+def test_escalation_only_when_cheap_answer_is_risky(monkeypatch, cheap, escalates):
+    strong = CLEAN.model_copy(update={"full_name": "STRONG"})
+    monkeypatch.setattr(pipeline, "get_provider",
+                        lambda m, retries=None: Fixed(m, cheap if m == "cheap" else strong))
+    r = pipeline.run(make_pdf(), "cheap", 800, escalation_model="strong")
+    assert bool(r["meta"]["escalated"]) is escalates
+    assert r["meta"]["model"] == ("strong" if escalates else "cheap")
+    assert r["meta"]["models_called"] == (["cheap", "strong"] if escalates else ["cheap"])
+
+
+def test_disagreement_between_two_cheap_models_escalates():
+    from app.validate import needs_escalation
+    form, warnings = build_form(CLEAN)
+    other = dict(form, street="ΛΕΥΚΑΔΟΣ 21")
+    assert needs_escalation(form, warnings) == []
+    assert needs_escalation(form, warnings, other) == ["διαφωνία street"]

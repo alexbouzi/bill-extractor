@@ -25,10 +25,10 @@ SCHEMA = {
 
 
 class ClaudeProvider:
-    def __init__(self, model: str):
+    def __init__(self, model: str, retries: int | None = None):
         self.model = model
-        # Reads ANTHROPIC_API_KEY. The SDK retries 429/5xx/timeouts twice with backoff by itself.
-        self.client = anthropic.Anthropic(timeout=TIMEOUT_S)
+        # Reads ANTHROPIC_API_KEY. The SDK retries 429/5xx/timeouts (twice by default) with backoff by itself.
+        self.client = anthropic.Anthropic(timeout=TIMEOUT_S, **({} if retries is None else {"max_retries": retries}))
         self.settings = MODEL_SETTINGS.get(model, {})
 
     def extract(self, images: list[bytes], prompt: str) -> ExtractionResult:

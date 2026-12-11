@@ -105,3 +105,25 @@ def build_form(f: BillFields) -> tuple[dict, list[dict]]:
 
 def missing_fields(form: dict) -> list[str]:
     return [k for k, v in form.items() if not v]
+
+
+# Errors here mean the wrong meter, property or person on the contract.
+CRITICAL_FIELDS = frozenset({"full_name", "street", "postal_code", "supply_number"})
+
+
+def _same(field: str, a: str, b: str) -> bool:
+    key = digits if field in ("supply_number", "postal_code") else norm
+    return key(a or "") == key(b or "")
+
+
+def needs_escalation(form: dict, warnings: list[dict], check_form: dict | None = None) -> list[str]:
+    """Reasons to ask a stronger model; empty list = the cheap answer is good enough.
+
+    Triggers: a warning on a critical field, an empty field, or (when a second cheap model ran)
+    disagreement on a critical field. Disagreement catches errors that raise no warning.
+    """
+    reasons = [f"⚠ {w['field']}" for w in warnings if w["field"] in CRITICAL_FIELDS]
+    reasons += [f"κενό {f}" for f in missing_fields(form)]
+    if check_form is not None:
+        reasons += [f"διαφωνία {f}" for f in sorted(CRITICAL_FIELDS) if not _same(f, form.get(f), check_form.get(f))]
+    return sorted(set(reasons))

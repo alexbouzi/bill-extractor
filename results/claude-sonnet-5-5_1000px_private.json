@@ -3,20 +3,20 @@
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T13:20:25+00:00",
+  "run_at": "2026-12-11T14:12:16+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 2569,
+      "correct_count": "5/5",
+      "response_time_ms": 2431,
       "input_tokens": 2042,
       "output_tokens": 246,
       "api_calls": 1,
@@ -31,7 +31,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0639.JPEG",
@@ -44,7 +45,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1857,
+      "response_time_ms": 1954,
       "input_tokens": 2042,
       "output_tokens": 218,
       "api_calls": 1,
@@ -59,7 +60,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0640.JPEG",
@@ -72,7 +74,7 @@
         "supply_number": true
       },
       "correct_count": "4/5",
-      "response_time_ms": 2114,
+      "response_time_ms": 2132,
       "input_tokens": 2042,
       "output_tokens": 254,
       "api_calls": 1,
@@ -87,7 +89,10 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0641.JPEG",
@@ -100,7 +105,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2092,
+      "response_time_ms": 2101,
       "input_tokens": 2042,
       "output_tokens": 238,
       "api_calls": 1,
@@ -115,11 +120,12 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     }
   ],
   "totals": {
-    "fields_correct": "18/20",
+    "fields_correct": "19/20",
     "input_tokens": 8168,
     "output_tokens": 956,
     "usd": 0.025896,

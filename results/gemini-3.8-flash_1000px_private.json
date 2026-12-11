@@ -3,7 +3,7 @@
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T13:20:43+00:00",
+  "run_at": "2026-12-11T14:11:49+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
@@ -16,7 +16,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 3832,
+      "response_time_ms": 2490,
       "input_tokens": 1674,
       "output_tokens": 138,
       "api_calls": 1,
@@ -31,7 +31,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0639.JPEG",
@@ -44,7 +45,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2978,
+      "response_time_ms": 2790,
       "input_tokens": 1674,
       "output_tokens": 128,
       "api_calls": 1,
@@ -59,7 +60,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0640.JPEG",
@@ -72,7 +74,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2813,
+      "response_time_ms": 3920,
       "input_tokens": 1674,
       "output_tokens": 129,
       "api_calls": 1,
@@ -87,7 +89,10 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0641.JPEG",
@@ -100,7 +105,7 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2933,
+      "response_time_ms": 2404,
       "input_tokens": 1674,
       "output_tokens": 135,
       "api_calls": 1,
@@ -115,7 +120,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     }
   ],
   "totals": {

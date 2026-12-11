@@ -3,7 +3,7 @@
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T11:29:59+00:00",
+  "run_at": "2026-12-11T14:12:05+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
@@ -16,14 +16,14 @@
         "supply_number": false
       },
       "correct_count": "2/5",
-      "response_time_ms": 2104,
+      "response_time_ms": 2722,
       "input_tokens": 2042,
-      "output_tokens": 234,
+      "output_tokens": 242,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003212,
-        "eur": 0.0002959,
-        "calculation": "2042 × $0.1/1M + 234 × $0.5/1M = $0.000321 × 0.921234 €/$ = €0.000296",
+        "usd": 0.0003252,
+        "eur": 0.00029959,
+        "calculation": "2042 × $0.1/1M + 242 × $0.5/1M = $0.000325 × 0.921234 €/$ = €0.000300",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -31,7 +31,10 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0639.JPEG",
@@ -44,14 +47,14 @@
         "supply_number": false
       },
       "correct_count": "3/5",
-      "response_time_ms": 2179,
+      "response_time_ms": 1963,
       "input_tokens": 2042,
-      "output_tokens": 222,
+      "output_tokens": 240,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003152,
-        "eur": 0.00029037,
-        "calculation": "2042 × $0.1/1M + 222 × $0.5/1M = $0.000315 × 0.921234 €/$ = €0.000290",
+        "usd": 0.0003242,
+        "eur": 0.00029866,
+        "calculation": "2042 × $0.1/1M + 240 × $0.5/1M = $0.000324 × 0.921234 €/$ = €0.000299",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -59,7 +62,8 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": []
     },
     {
       "file": "IMG_0640.JPEG",
@@ -72,14 +76,14 @@
         "supply_number": false
       },
       "correct_count": "3/5",
-      "response_time_ms": 1938,
+      "response_time_ms": 2032,
       "input_tokens": 2042,
-      "output_tokens": 262,
+      "output_tokens": 271,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003352,
-        "eur": 0.0003088,
-        "calculation": "2042 × $0.1/1M + 262 × $0.5/1M = $0.000335 × 0.921234 €/$ = €0.000309",
+        "usd": 0.0003397,
+        "eur": 0.00031294,
+        "calculation": "2042 × $0.1/1M + 271 × $0.5/1M = $0.000340 × 0.921234 €/$ = €0.000313",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -87,7 +91,10 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0641.JPEG",
@@ -100,14 +107,14 @@
         "supply_number": false
       },
       "correct_count": "2/5",
-      "response_time_ms": 2192,
+      "response_time_ms": 1674,
       "input_tokens": 2042,
-      "output_tokens": 276,
+      "output_tokens": 246,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003422,
-        "eur": 0.00031525,
-        "calculation": "2042 × $0.1/1M + 276 × $0.5/1M = $0.000342 × 0.921234 €/$ = €0.000315",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2042 × $0.1/1M + 246 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
         "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -115,14 +122,17 @@
           "date": "2026-12-10",
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
-      }
+      },
+      "warning_fields": [
+        "street"
+      ]
     }
   ],
   "totals": {
     "fields_correct": "10/20",
     "input_tokens": 8168,
-    "output_tokens": 994,
-    "usd": 0.0013138,
-    "eur": 0.00121032
+    "output_tokens": 999,
+    "usd": 0.0013163,
+    "eur": 0.00121262
   }
 }

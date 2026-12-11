@@ -12,7 +12,8 @@ Read only the file you need; this map says which.
 | Add a model or provider | skill `.claude/skills/add-provider` |
 | Image size / PDF pages sent | `app/preprocess.py` |
 | Rules after the model (format, warnings) | `app/validate.py` |
-| Page-1-then-all-pages flow | `app/pipeline.py` (shared by web app and benchmark) |
+| Page-1-then-all-pages, fallback chain, cheap-then-escalate | `app/pipeline.py` (shared by web app and benchmark); escalation rule `app/validate.py::needs_escalation` |
+| Compare strategies offline | `eval/simulate.py` (used by `eval/summarize.py`) |
 | Prices, EUR rate | `app/pricing.json` |
 | HTTP endpoints | `app/main.py` · UI: `app/static/index.html` |
 | Stored submissions | `app/storage.py` (SQLite, file never stored) |
