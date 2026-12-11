@@ -16,6 +16,8 @@ Read only the file you need; this map says which.
 | Prices, EUR rate | `app/pricing.json` |
 | HTTP endpoints | `app/main.py` · UI: `app/static/index.html` |
 | Stored submissions | `app/storage.py` (SQLite, file never stored) |
+| One-click start for reviewers | `run.py` (+ `start.bat`, `start.sh`) |
+| Model comparison table | `eval/summarize.py` → `results/SUMMARY.md` |
 | Benchmark, ground truth | `eval/` · skill `.claude/skills/run-eval` |
 | Why things are the way they are | `docs/DECISIONS.md` |
 

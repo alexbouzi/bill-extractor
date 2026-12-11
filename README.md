@@ -5,7 +5,16 @@
 Ο χρήστης ανεβάζει λογαριασμό ρεύματος (PDF, JPG ή PNG). Ένα γλωσσικό μοντέλο, μέσω API, συμπληρώνει τη φόρμα
 (Ονοματεπώνυμο, Διεύθυνση, ΤΚ, Πόλη, Αριθμός παροχής). Ο χρήστης ελέγχει, διορθώνει και υποβάλλει.
 
-## Εκτέλεση (Windows / PowerShell)
+## Γρήγορη εκκίνηση (χωρίς εντολές)
+1. Χρειάζεται Python 3.11 ή νεότερη ([python.org](https://www.python.org/downloads/)) και ένα κλειδί API:
+   Gemini ([aistudio.google.com/apikey](https://aistudio.google.com/apikey), προεπιλογή) ή Anthropic ([console.anthropic.com](https://console.anthropic.com/)).
+2. Windows: διπλό κλικ στο **`start.bat`**. Mac/Linux: `./start.sh`.
+3. Την πρώτη φορά γίνεται εγκατάσταση (1–2 λεπτά) και ανοίγει το αρχείο `.env`. Επικολλήστε το κλειδί, αποθηκεύστε, κλείστε.
+4. Ο browser ανοίγει μόνος του στην εφαρμογή. Ανεβάστε έναν λογαριασμό (PDF, JPG ή PNG).
+
+Με κλειδί μόνο της Anthropic: στο `.env` βάλτε `EXTRACTOR_MODEL=claude-haiku-5-5`.
+
+## Εκτέλεση με εντολές (Windows / PowerShell)
 ```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
@@ -24,6 +33,7 @@ copy .env.example .env      # βάλε τα κλειδιά API μέσα στο .
 .venv\Scripts\python -m eval.make_variants   # «φωτογραφίες κινητού»
 .venv\Scripts\python -m eval.run_benchmark --set variants --models gemini-3.5-flash-lite --max-edge 1000
 ```
+Σύγκριση όλων των μοντέλων σε όλα τα τεστ: [`results/SUMMARY.md`](results/SUMMARY.md) (`python -m eval.summarize`).
 Τα αποτελέσματα για τους 3 λογαριασμούς (χρόνος, tokens, κόστος και ο υπολογισμός του) είναι στο `results/`.
 
 ## Τεκμηρίωση

@@ -16,6 +16,7 @@ RETRYABLE = (429, 500, 503)
 MODEL_SETTINGS: dict[str, dict] = {
     "gemini-3.8-flash": {"thinking_config": types.ThinkingConfig(thinking_level="LOW")},
     "gemini-3.5-flash-lite": {"thinking_config": types.ThinkingConfig(thinking_level="MINIMAL")},
+    "gemini-3.1-flash-lite": {"thinking_config": types.ThinkingConfig(thinking_level="MINIMAL")},
 }
 
 
