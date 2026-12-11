@@ -170,3 +170,15 @@ def test_phone_photo_variants_are_valid_images():
     for name, fn in VARIANTS.items():
         out = fn(img)
         assert out.mode == "RGB" and min(out.size) > 300, name
+
+
+def test_launcher_finds_free_port_and_missing_key():
+    import socket
+
+    import run
+    with socket.socket() as busy:
+        busy.bind(("127.0.0.1", 0))
+        port = busy.getsockname()[1]
+        assert run.free_port(port, tries=5) != port
+    assert run.missing_key({"EXTRACTOR_MODEL": "gemini-3.5-flash-lite"}) == "GEMINI_API_KEY"
+    assert run.missing_key({"EXTRACTOR_MODEL": "claude-haiku-5-5", "ANTHROPIC_API_KEY": "x"}) is None
