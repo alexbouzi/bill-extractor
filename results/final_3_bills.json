@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-11T14:52:55+00:00",
+  "app_config": {
+    "model": "gemini-3.5-flash-lite",
+    "max_edge": 1000,
+    "fallback_models": "gemini-3.8-flash,claude-sonnet-5-5",
+    "escalation_model": "gemini-3.8-flash"
+  },
+  "prompt_version": "extract_v3",
+  "how_to_read": "response_time_ms = time of the model call(s) only. cost = input_tokens × input price + output_tokens × output price, per call, converted to EUR with the ECB rate below. A bill escalated to the stronger model lists both calls.",
+  "prices_usd_per_1m_tokens": {
+    "gemini-3.5-flash-lite": {
+      "input_usd_per_mtok": 0.3,
+      "output_usd_per_mtok": 2.5,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+      "checked": "2026-12-11"
+    },
+    "gemini-3.8-flash": {
+      "input_usd_per_mtok": 0.75,
+      "output_usd_per_mtok": 3.75,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+      "checked": "2026-12-11"
+    }
+  },
+  "usd_to_eur": {
+    "rate": 0.921234,
+    "date": "2026-12-10",
+    "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+  },
+  "bills": [
+    {
+      "file": "logariasmos_1.pdf",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct_vs_ground_truth": "5/5",
+      "models_called": [
+        "gemini-3.5-flash-lite"
+      ],
+      "escalated_because": [],
+      "response_time_ms": 1210,
+      "input_tokens": 1654,
+      "output_tokens": 150,
+      "cost_usd": 0.0008712,
+      "cost_eur": 0.00080258,
+      "calculation": "1654 × $0.3/1M + 150 × $2.5/1M = $0.000871 × 0.921234 €/$ = €0.000803"
+    },
+    {
+      "file": "logariasmos_2.pdf",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct_vs_ground_truth": "5/5",
+      "models_called": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash"
+      ],
+      "escalated_because": [
+        "⚠ street",
+        "⚠ supply_number"
+      ],
+      "response_time_ms": 4273,
+      "input_tokens": 3332,
+      "output_tokens": 286,
+      "cost_usd": 0.0026218,
+      "cost_eur": 0.00241529,
+      "calculation": "(1666 × $0.3/1M + 160 × $2.5/1M = $0.000900 × 0.921234 €/$ = €0.000829) + (1666 × $0.75/1M + 126 × $3.75/1M = $0.001722 × 0.921234 €/$ = €0.001586) = €0.002415"
+    },
+    {
+      "file": "logariasmos_3.pdf",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct_vs_ground_truth": "5/5",
+      "models_called": [
+        "gemini-3.5-flash-lite"
+      ],
+      "escalated_because": [],
+      "response_time_ms": 1220,
+      "input_tokens": 1666,
+      "output_tokens": 181,
+      "cost_usd": 0.0009523,
+      "cost_eur": 0.00087729,
+      "calculation": "1666 × $0.3/1M + 181 × $2.5/1M = $0.000952 × 0.921234 €/$ = €0.000877"
+    }
+  ],
+  "totals": {
+    "bills": 3,
+    "fields_correct": "15/15",
+    "input_tokens": 6652,
+    "output_tokens": 617,
+    "cost_eur": 0.00409516,
+    "avg_response_time_ms": 2234
+  }
+}

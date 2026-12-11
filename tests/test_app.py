@@ -253,3 +253,24 @@ def test_openai_provider_parses_structured_output(monkeypatch):
     assert (r.input_tokens, r.output_tokens) == (1500, 120)  # output already includes reasoning
     assert r.extra == {"reasoning_tokens": 20}
     assert sent["store"] is False and sent["text"]["format"]["strict"] is True
+
+
+def test_settings_follow_env_and_empty_value_turns_feature_off(monkeypatch):
+    monkeypatch.setenv("EXTRACTOR_MODEL", "cheap")
+    monkeypatch.setenv("EXTRACTOR_ESCALATION_MODEL", "")
+    monkeypatch.delenv("MAX_IMAGE_EDGE", raising=False)
+    s = pipeline.settings()
+    assert s["model"] == "cheap" and s["escalation_model"] is None and s["max_edge"] == 1000
+
+
+def test_final_results_entry_has_time_tokens_cost_and_calculation(monkeypatch):
+    from eval import final_results
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None: Fixed("gemini-3.5-flash-lite", CLEAN))
+    r = pipeline.run(make_pdf(), "gemini-3.5-flash-lite", 800)
+    truth = {f: [r["form"][f]] for f in ("full_name", "street", "postal_code", "city", "supply_number")}
+    e = final_results.bill_entry("x.pdf", r, truth)
+    out = final_results.build([e], {"model": "gemini-3.5-flash-lite"})
+    assert e["correct_vs_ground_truth"] == "5/5"
+    assert e["cost_eur"] > 0 and "€/$" in e["calculation"]
+    assert out["totals"]["cost_eur"] == e["cost_eur"]
+    assert "gemini-3.5-flash-lite" in out["prices_usd_per_1m_tokens"]

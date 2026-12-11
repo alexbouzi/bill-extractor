@@ -6,6 +6,7 @@
 3. Accuracy at low cost: a cheap model answers first; only if its form looks risky (warning on a
    critical field, empty field) the escalation model reads the bill again. See eval/simulate.py.
 """
+import os
 from pathlib import Path
 
 from app import preprocess, pricing, validate
@@ -57,6 +58,27 @@ def _total_cost(calls: list) -> dict | None:
     return {"usd": round(usd, 8), "eur": round(eur, 8),
             "calculation": " + ".join(f"({p['calculation']})" for p in parts) + f" = €{eur:.6f}",
             "parts": parts}
+
+
+# App configuration (.env). Defaults = the recommended setup; an empty value turns a feature off.
+DEFAULTS = {
+    "EXTRACTOR_MODEL": "gemini-3.5-flash-lite",
+    "EXTRACTOR_ESCALATION_MODEL": "gemini-3.8-flash",
+    "EXTRACTOR_FALLBACK_MODEL": "gemini-3.8-flash,claude-sonnet-5-5",
+    "MAX_IMAGE_EDGE": "1000",
+}
+
+
+def settings() -> dict:
+    env = {k: os.environ.get(k, v) for k, v in DEFAULTS.items()}
+    return {"model": env["EXTRACTOR_MODEL"], "max_edge": int(env["MAX_IMAGE_EDGE"]),
+            "fallback_models": env["EXTRACTOR_FALLBACK_MODEL"],
+            "escalation_model": env["EXTRACTOR_ESCALATION_MODEL"] or None}
+
+
+def run_configured(data: bytes) -> dict:
+    """What the web app runs: the configured models and image size."""
+    return run(data, **settings())
 
 
 def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escalation_model: str | None = None) -> dict:

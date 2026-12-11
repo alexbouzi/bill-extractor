@@ -19,6 +19,8 @@ Read only the file you need; this map says which.
 | Stored submissions | `app/storage.py` (SQLite, file never stored) |
 | One-click start for reviewers | `run.py` (+ `start.bat`, `start.sh`) |
 | Model comparison table | `eval/summarize.py` → `results/SUMMARY.md` |
+| Part A deliverable (3 bills, app config) | `eval/final_results.py` → `results/final_3_bills.json` |
+| Part B answers / PDF | `docs/PART_B.md` → `python docs/build_pdf.py` |
 | Benchmark, ground truth | `eval/` · skill `.claude/skills/run-eval` |
 | Why things are the way they are | `docs/DECISIONS.md` |
 

@@ -2,7 +2,6 @@
 
 Run: uvicorn app.main:app --reload
 """
-import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -34,12 +33,8 @@ def extract(file: UploadFile = File(...)):
     data = file.file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise HTTPException(413, "Το αρχείο ξεπερνά τα 10 MB.")
-    model = os.getenv("EXTRACTOR_MODEL", "gemini-3.5-flash-lite")
-    max_edge = int(os.getenv("MAX_IMAGE_EDGE", "1000"))
     try:
-        return pipeline.run(data, model, max_edge,
-                            fallback_models=os.getenv("EXTRACTOR_FALLBACK_MODEL", ""),
-                            escalation_model=os.getenv("EXTRACTOR_ESCALATION_MODEL") or None)
+        return pipeline.run_configured(data)
     except UnsupportedFile as e:
         raise HTTPException(415, str(e))
     except ExtractionError as e:
