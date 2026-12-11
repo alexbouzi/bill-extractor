@@ -16,6 +16,12 @@
                               "checked": "2026-12-11"},
     "gemini-3.8-flash": {"input_usd_per_mtok": 0.75, "output_usd_per_mtok": 3.75,
                          "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
-                         "checked": "2026-12-11"}
+                         "checked": "2026-12-11"},
+    "gpt-6-luna": {"input_usd_per_mtok": 0.10, "output_usd_per_mtok": 0.50,
+                   "source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+                   "checked": "2026-12-11"},
+    "gpt-6.1-terra": {"input_usd_per_mtok": 1.00, "output_usd_per_mtok": 5.00,
+                      "source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+                      "checked": "2026-12-11"}
   }
 }

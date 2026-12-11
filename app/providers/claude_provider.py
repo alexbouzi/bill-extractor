@@ -6,7 +6,7 @@ import time
 import anthropic
 
 from app.providers.base import ExtractionError, ExtractionResult
-from app.schema import BillFields
+from app.schema import BILL_JSON_SCHEMA as SCHEMA, BillFields
 
 TIMEOUT_S = 30.0
 
@@ -15,14 +15,6 @@ MODEL_SETTINGS = {
     "claude-haiku-5-5": {"thinking": {"type": "disabled"}, "effort": "low"},
     "claude-sonnet-5-5": {"thinking": {"type": "between_tools"}, "effort": "low"},
 }
-
-SCHEMA = {
-    "type": "object",
-    "properties": {name: {"type": "string"} for name in BillFields.model_fields},
-    "required": list(BillFields.model_fields),
-    "additionalProperties": False,
-}
-
 
 class ClaudeProvider:
     def __init__(self, model: str, retries: int | None = None):

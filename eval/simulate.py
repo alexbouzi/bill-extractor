@@ -75,6 +75,8 @@ STRATEGIES = [
     ("3.1 Flash-Lite → 3.8 αν ⚠ σε κρίσιμο πεδίο", "gemini-3.1-flash-lite", "gemini-3.8-flash", None),
     ("3.5 + 3.1 μαζί → 3.8 αν ⚠ ή διαφωνούν", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"),
     ("Haiku → 3.8 αν ⚠ σε κρίσιμο πεδίο", "claude-haiku-5-5", "gemini-3.8-flash", None),
+    ("GPT-6 Luna → 3.8 αν ⚠ σε κρίσιμο πεδίο", "gpt-6-luna", "gemini-3.8-flash", None),
+    ("3.5 Flash-Lite → GPT-6.1 Terra αν ⚠ (άλλη εταιρεία)", "gemini-3.5-flash-lite", "gpt-6.1-terra", None),
 ]
 
 

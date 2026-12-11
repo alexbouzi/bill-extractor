@@ -105,6 +105,8 @@ class FakeProvider:
 def client(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "get_provider", lambda model, retries=None: FakeProvider())
     monkeypatch.setenv("DB_PATH", str(tmp_path / "t.db"))
+    for var in ("EXTRACTOR_ESCALATION_MODEL", "EXTRACTOR_FALLBACK_MODEL"):  # tests must not depend on a local .env
+        monkeypatch.setenv(var, "")
     from app.main import app
     return TestClient(app)
 
@@ -223,3 +225,31 @@ def test_disagreement_between_two_cheap_models_escalates():
     other = dict(form, street="ΛΕΥΚΑΔΟΣ 21")
     assert needs_escalation(form, warnings) == []
     assert needs_escalation(form, warnings, other) == ["διαφωνία street"]
+
+
+def test_openai_provider_parses_structured_output(monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from app.providers import get_provider
+    from app.providers import openai_provider
+
+    sent = {}
+
+    class FakeResponses:
+        def create(self, **kwargs):
+            sent.update(kwargs)
+            usage = SimpleNamespace(input_tokens=1500, output_tokens=120,
+                                    output_tokens_details=SimpleNamespace(reasoning_tokens=20))
+            return SimpleNamespace(status="completed", incomplete_details=None, usage=usage,
+                                   output_text=json.dumps(NRG.model_dump(), ensure_ascii=False))
+
+    monkeypatch.setattr(openai_provider.openai, "OpenAI",
+                        lambda **kw: SimpleNamespace(responses=FakeResponses()))
+    p = get_provider("gpt-6-luna")
+    assert isinstance(p, openai_provider.OpenAIProvider)
+    r = p.extract([b"jpeg"], "prompt")
+    assert r.fields == NRG
+    assert (r.input_tokens, r.output_tokens) == (1500, 120)  # output already includes reasoning
+    assert r.extra == {"reasoning_tokens": 20}
+    assert sent["store"] is False and sent["text"]["format"]["strict"] is True

@@ -33,3 +33,12 @@ class Submission(BaseModel):
     form: FormData
     extracted_form: FormData
     meta: dict = {}
+
+
+# Plain JSON schema for providers that take one (Claude, OpenAI strict mode): all fields required strings.
+BILL_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {name: {"type": "string"} for name in BillFields.model_fields},
+    "required": list(BillFields.model_fields),
+    "additionalProperties": False,
+}

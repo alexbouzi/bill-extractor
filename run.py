@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 VENV = ROOT / ".venv"
 VENV_PY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 ENV_FILE = ROOT / ".env"
-KEY_FOR = {"gemini-": "GEMINI_API_KEY", "claude-": "ANTHROPIC_API_KEY"}
+KEY_FOR = {"gemini-": "GEMINI_API_KEY", "claude-": "ANTHROPIC_API_KEY", "gpt-": "OPENAI_API_KEY"}
 
 
 def say(msg: str) -> None:

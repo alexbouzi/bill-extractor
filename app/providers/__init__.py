@@ -12,6 +12,9 @@ def get_provider(model: str, retries: int | None = None) -> Provider:
     if model.startswith("gemini-"):
         from app.providers.gemini_provider import GeminiProvider
         return GeminiProvider(model, retries)
+    if model.startswith("gpt-"):
+        from app.providers.openai_provider import OpenAIProvider
+        return OpenAIProvider(model, retries)
     raise ValueError(f"Unknown model: {model}")
 
 

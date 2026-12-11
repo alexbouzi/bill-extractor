@@ -8,7 +8,7 @@ Read only the file you need; this map says which.
 |---|---|
 | What the model is told | `app/prompts/extract_v3.md` (current; new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`) |
 | Fields returned by the model | `app/schema.py` (`BillFields`) |
-| Model call for Claude / Gemini | `app/providers/claude_provider.py`, `app/providers/gemini_provider.py` |
+| Model call for Claude / Gemini / OpenAI | `app/providers/{claude,gemini,openai}_provider.py` |
 | Add a model or provider | skill `.claude/skills/add-provider` |
 | Image size / PDF pages sent | `app/preprocess.py` |
 | Rules after the model (format, warnings) | `app/validate.py` |
