@@ -1,0 +1,128 @@
+{
+  "model": "claude-haiku-5-5",
+  "test_set": "private",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v3",
+  "run_at": "2026-12-11T11:29:59+00:00",
+  "bills": [
+    {
+      "file": "IMG_0638.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": false,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "2/5",
+      "response_time_ms": 2104,
+      "input_tokens": 2042,
+      "output_tokens": 234,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003212,
+        "eur": 0.0002959,
+        "calculation": "2042 × $0.1/1M + 234 × $0.5/1M = $0.000321 × 0.921234 €/$ = €0.000296",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      }
+    },
+    {
+      "file": "IMG_0639.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "3/5",
+      "response_time_ms": 2179,
+      "input_tokens": 2042,
+      "output_tokens": 222,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003152,
+        "eur": 0.00029037,
+        "calculation": "2042 × $0.1/1M + 222 × $0.5/1M = $0.000315 × 0.921234 €/$ = €0.000290",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      }
+    },
+    {
+      "file": "IMG_0640.JPEG",
+      "provider": "Protergia GAS bill (negative test: no electricity supply number)",
+      "correct": {
+        "full_name": false,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "3/5",
+      "response_time_ms": 1938,
+      "input_tokens": 2042,
+      "output_tokens": 262,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003352,
+        "eur": 0.0003088,
+        "calculation": "2042 × $0.1/1M + 262 × $0.5/1M = $0.000335 × 0.921234 €/$ = €0.000309",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      }
+    },
+    {
+      "file": "IMG_0641.JPEG",
+      "provider": "ΔΕΗ (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": false,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "2/5",
+      "response_time_ms": 2192,
+      "input_tokens": 2042,
+      "output_tokens": 276,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003422,
+        "eur": 0.00031525,
+        "calculation": "2042 × $0.1/1M + 276 × $0.5/1M = $0.000342 × 0.921234 €/$ = €0.000315",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "fields_correct": "10/20",
+    "input_tokens": 8168,
+    "output_tokens": 994,
+    "usd": 0.0013138,
+    "eur": 0.00121032
+  }
+}
