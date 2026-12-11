@@ -37,7 +37,10 @@ def bench(model: str, max_edge: int, pause: float = 0) -> dict:
             continue
         if bills and pause:
             time.sleep(pause)  # respect provider rate limits
-        data = (ROOT / "samples" / name).read_bytes()
+        path = ROOT / "samples" / name
+        if not path.exists():
+            raise SystemExit(f"Λείπει το {path.relative_to(ROOT)}: δείτε samples/README.md")
+        data = path.read_bytes()
         try:
             r = pipeline.run(data, model, max_edge)
         except ExtractionError as e:

@@ -1,7 +1,7 @@
 """Offline tests: no API calls (the provider is replaced by a fake)."""
 import io
-from pathlib import Path
 
+import pymupdf as fitz
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -11,7 +11,15 @@ from app.providers.base import ExtractionResult
 from app.schema import BillFields
 from app.validate import build_form, format_supply_number
 
-SAMPLES = Path(__file__).resolve().parent.parent / "samples"
+
+
+def make_pdf(pages: int = 1) -> bytes:
+    """A small A4 PDF built in memory, so tests never need the (non-public) sample bills."""
+    doc = fitz.open()
+    for i in range(pages):
+        doc.new_page(width=595, height=842).insert_text((72, 72), f"Test bill page {i + 1}")
+    return doc.tobytes()
+
 
 NRG = BillFields(
     full_name="ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ", supply_street="ΣΜΥΡΝΗΣ 22", supply_postal_code="13561",
@@ -66,7 +74,7 @@ def test_city_area_matches_mailing_without_warning():
 
 # --- preprocess -------------------------------------------------------------
 def test_pdf_first_page_is_shrunk():
-    imgs = preprocess.to_images((SAMPLES / "logariasmos_1.pdf").read_bytes(), max_edge=1000)
+    imgs = preprocess.to_images(make_pdf(), max_edge=1000)
     assert len(imgs) == 1
     assert max(Image.open(io.BytesIO(imgs[0])).size) <= 1000
 
@@ -102,7 +110,7 @@ def client(monkeypatch, tmp_path):
 
 
 def test_extract_and_submit(client):
-    pdf = (SAMPLES / "logariasmos_2.pdf").read_bytes()
+    pdf = make_pdf(2)
     r = client.post("/api/extract", files={"file": ("b.pdf", pdf, "application/pdf")})
     assert r.status_code == 200
     data = r.json()
@@ -136,7 +144,7 @@ def test_fallback_model_answers_when_primary_fails(monkeypatch):
             raise ExtractionError("503")
 
     monkeypatch.setattr(pipeline, "get_provider", lambda m: Down() if m == "primary" else FakeProvider())
-    r = pipeline.run((SAMPLES / "logariasmos_2.pdf").read_bytes(), "primary", 800, fallback_model="backup")
+    r = pipeline.run(make_pdf(), "primary", 800, fallback_model="backup")
     assert r["meta"]["model"] == "backup"
     assert r["meta"]["primary_error"] == "503"
     assert r["form"]["street"] == "ΣΜΥΡΝΗΣ 22"

@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 data/
 eval/variants/
+# Sample bills: no right to publish them, kept locally
+samples/*.pdf
+# Real bills used for local testing only
+eval/private/
