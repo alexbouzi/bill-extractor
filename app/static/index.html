@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Λογαριασμός ρεύματος → φόρμα σύμβασης</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; color: #1a1a1a; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1200px; margin: auto; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  h1 { font-size: 1.3rem; max-width: 1200px; margin: 0 auto 16px; }
+  #preview { width: 100%; height: 75vh; border: 1px solid #ccc; object-fit: contain; }
+  label { display: block; margin-top: 12px; font-weight: 600; }
+  input[type=text] { width: 100%; padding: 8px; font-size: 1rem; box-sizing: border-box; border: 1px solid #aaa; }
+  input.warn { background: #fff7d6; border-color: #d9a400; }
+  .msg { font-size: .85rem; color: #8a6100; margin-top: 4px; }
+  #status { margin: 12px 0; min-height: 1.2em; }
+  .error { color: #b00020; }
+  .ok { color: #1b6e20; }
+  button { margin-top: 16px; padding: 10px 20px; font-size: 1rem; }
+  #meta { font-size: .8rem; color: #555; margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>Λογαριασμός ρεύματος → φόρμα σύμβασης</h1>
+<main>
+  <section>
+    <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+    <div id="status"></div>
+    <div id="previewBox"></div>
+  </section>
+  <section>
+    <form id="form">
+      <label for="full_name">Ονοματεπώνυμο</label><input type="text" id="full_name">
+      <label for="street">Διεύθυνση (οδός και αριθμός)</label><input type="text" id="street">
+      <label for="postal_code">ΤΚ</label><input type="text" id="postal_code" inputmode="numeric">
+      <label for="city">Πόλη / Περιοχή</label><input type="text" id="city">
+      <label for="supply_number">Αριθμός παροχής</label><input type="text" id="supply_number">
+      <button type="submit">Υποβολή</button>
+    </form>
+    <div id="meta"></div>
+  </section>
+</main>
+<script>
+const FIELDS = ["full_name", "street", "postal_code", "city", "supply_number"];
+const $ = id => document.getElementById(id);
+let extracted = Object.fromEntries(FIELDS.map(f => [f, ""]));
+let meta = {};
+
+function setStatus(text, cls = "") { $("status").textContent = text; $("status").className = cls; }
+
+function clearWarnings() {
+  document.querySelectorAll(".msg").forEach(e => e.remove());
+  FIELDS.forEach(f => $(f).classList.remove("warn"));
+}
+
+function showWarning(field, message) {
+  const input = $(field);
+  input.classList.add("warn");
+  const div = document.createElement("div");
+  div.className = "msg";
+  div.textContent = message;  // textContent: never inject model output as HTML
+  input.after(div);
+}
+
+function showPreview(file) {
+  const box = $("previewBox");
+  box.replaceChildren();
+  const url = URL.createObjectURL(file);
+  const el = document.createElement(file.type === "application/pdf" ? "embed" : "img");
+  el.id = "preview"; el.src = url;
+  box.append(el);
+}
+
+$("file").addEventListener("change", async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  showPreview(file);
+  clearWarnings();
+  FIELDS.forEach(f => $(f).value = "");
+  setStatus("Ανάγνωση λογαριασμού…");
+  const body = new FormData();
+  body.append("file", file);
+  try {
+    const res = await fetch("/api/extract", { method: "POST", body });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || res.statusText);
+    extracted = data.form;
+    meta = data.meta;
+    FIELDS.forEach(f => $(f).value = data.form[f] || "");
+    data.warnings.forEach(w => showWarning(w.field, w.message));
+    setStatus(data.warnings.length ? "Έλεγξε τα κίτρινα πεδία και υπόβαλε." : "Έλεγξε τα στοιχεία και υπόβαλε.", "ok");
+    const c = meta.cost;
+    $("meta").textContent = `${meta.model} · ${meta.latency_ms} ms · ${meta.input_tokens} in / ${meta.output_tokens} out tokens`
+      + (c ? ` · $${c.usd.toFixed(5)}` : "");
+  } catch (e) {
+    setStatus("Η αυτόματη ανάγνωση απέτυχε. Συμπλήρωσε τα πεδία με το χέρι. (" + e.message + ")", "error");
+  }
+});
+
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const form = Object.fromEntries(FIELDS.map(f => [f, $(f).value.trim()]));
+  const res = await fetch("/api/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ form, extracted_form: extracted, meta }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    const d = data.detail || {};
+    setStatus(d.message || "Σφάλμα υποβολής.", "error");
+    (d.fields || []).forEach(f => $(f).classList.add("warn"));
+    return;
+  }
+  setStatus(`Υποβλήθηκε (#${data.id}).` + (data.corrected_fields.length ? ` Διορθώθηκαν: ${data.corrected_fields.join(", ")}` : ""), "ok");
+});
+</script>
+</body>
+</html>

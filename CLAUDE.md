@@ -1,0 +1,32 @@
+# bill-extractor: agent map
+
+Greek electricity bill (PDF/JPG/PNG) → LLM → 5-field contract form → user corrects → submit.
+Read only the file you need; this map says which.
+
+## Where things are
+| Need to change… | File |
+|---|---|
+| What the model is told | `app/prompts/extract_v1.md` (new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`) |
+| Fields returned by the model | `app/schema.py` (`BillFields`) |
+| Model call for Claude / Gemini | `app/providers/claude_provider.py`, `app/providers/gemini_provider.py` |
+| Add a model or provider | skill `.claude/skills/add-provider` |
+| Image size / PDF pages sent | `app/preprocess.py` |
+| Rules after the model (format, warnings) | `app/validate.py` |
+| Page-1-then-all-pages flow | `app/pipeline.py` (shared by web app and benchmark) |
+| Prices, EUR rate | `app/pricing.json` |
+| HTTP endpoints | `app/main.py` · UI: `app/static/index.html` |
+| Stored submissions | `app/storage.py` (SQLite, file never stored) |
+| Benchmark, ground truth | `eval/` · skill `.claude/skills/run-eval` |
+| Why things are the way they are | `docs/DECISIONS.md` |
+
+## Commands
+- Tests (offline, free): `.venv/Scripts/python -m pytest -q`
+- App: `.venv/Scripts/python -m uvicorn app.main:app --reload` → http://127.0.0.1:8000
+- Benchmark (live API, costs money): see run-eval skill
+
+## Rules
+- Keys only in `.env` (gitignored). Never in code, logs or results.
+- Tests never call a real API: use the fake provider in `tests/test_app.py`.
+- Supply (property) address wins over mailing address: the contract is for the supply.
+- Keep token use low: page 1 only by default, shrink images, never enlarge.
+- Code and comments in English; user-facing text and docs in Greek.

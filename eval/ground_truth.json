@@ -1,0 +1,29 @@
+{
+  "_note": "Manually verified against all pages of each bill. Lists = accepted spellings. supply_number compared by digits only.",
+  "logariasmos_1.pdf": {
+    "provider": "ΔΕΗ",
+    "full_name": ["ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ"],
+    "street": ["ΛΕΥΚΑΔΟΣ 27"],
+    "postal_code": ["11362"],
+    "city": ["ΑΘΗΝΑ"],
+    "supply_number": ["100527419036"]
+  },
+  "logariasmos_2.pdf": {
+    "provider": "NRG",
+    "_trap": "mailing address ΣΜΥΡΝΗΣ 14 differs from meter/supply address ΣΜΥΡΝΗΣ 22; supply number printed without check digit",
+    "full_name": ["ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ"],
+    "street": ["ΣΜΥΡΝΗΣ 22"],
+    "postal_code": ["13561"],
+    "city": ["ΑΓ. ΑΝΑΡΓΥΡΟΙ", "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ"],
+    "supply_number": ["10721483709"]
+  },
+  "logariasmos_3.pdf": {
+    "provider": "Protergia",
+    "_trap": "supply line says ΘΕΣΣΑΛΟΝΙΚΗΣ, mailing says ΚΑΛΑΜΑΡΙΑ (Δήμος Καλαμαριάς on p.2); supply number printed as 221849307-02 5",
+    "full_name": ["ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ"],
+    "street": ["ΜΑΚΕΔΟΝΙΑΣ 41"],
+    "postal_code": ["55134"],
+    "city": ["ΚΑΛΑΜΑΡΙΑ"],
+    "supply_number": ["221849307025"]
+  }
+}
