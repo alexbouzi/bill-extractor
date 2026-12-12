@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 from app import pipeline
 from app.providers import ExtractionError
-from app.schema import BillFields
+from app.schema import schema_for
 from app.validate import build_form, digits, norm
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,7 +60,8 @@ def load_truth(name: str) -> dict:
     return {k: v for k, v in json.loads(truth_file.read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
-def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples", local: Path = LOCAL) -> dict:
+def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples", local: Path = LOCAL,
+          prompt_version: str = pipeline.PROMPT_VERSION) -> dict:
     bills = []
     for path, truth in load_set(test_set):
         name = path.name
@@ -68,7 +69,7 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
             time.sleep(pause)  # respect provider rate limits
         data = path.read_bytes()
         try:
-            r = pipeline.run(data, model, max_edge)
+            r = pipeline.run(data, model, max_edge, prompt_version=prompt_version)
         except ExtractionError as e:
             bills.append({"file": name, "error": str(e)})
             continue
@@ -97,7 +98,7 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
         "model": model,
         "test_set": test_set,
         "max_edge_px": max_edge,
-        "prompt_version": pipeline.PROMPT_VERSION,
+        "prompt_version": prompt_version,
         "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "bills": bills,
         "totals": totals(bills),
@@ -144,7 +145,7 @@ def rescore(path: Path, local_dir: Path = LOCAL) -> dict:
     for b in bills:
         if "error" in b:
             continue
-        b["form"], b["warnings"] = build_form(BillFields(**b["extracted_raw"]))
+        b["form"], b["warnings"] = build_form(schema_for(res.get("prompt_version", ""))(**b["extracted_raw"]))
         b["correct"] = score(b["form"], truth[b["file"].split("__")[0] + ".pdf" if "__" in b["file"] else b["file"]])
         b["correct_count"] = f"{sum(b['correct'].values())}/{len(FIELDS)}"
     res["bills"] = keep_private(bills, res["model"], res["max_edge_px"], local_dir) if private else bills
@@ -161,6 +162,7 @@ def main():
     ap.add_argument("--pause", type=float, default=0, help="seconds between calls")
     ap.add_argument("--set", dest="test_set", choices=list(SETS), default="samples")
     ap.add_argument("--rescore", action="store_true", help="re-validate saved results, no API calls")
+    ap.add_argument("--prompt", default=pipeline.PROMPT_VERSION, help="prompt version, e.g. extract_v5 (default: the app's)")
     ap.add_argument("--out", help="write to results/experiments/<OUT>/ instead of results/benchmark/ (e.g. a new prompt)")
     args = ap.parse_args()
     out = ROOT / "results" / "experiments" / args.out if args.out else BENCH
@@ -170,7 +172,7 @@ def main():
         for edge in args.max_edge:
             suffix = "" if args.test_set == "samples" else f"_{args.test_set}"
             path = out / f"{model}_{edge}px{suffix}.json"
-            res = rescore(path, local) if args.rescore else bench(model, edge, args.pause, args.test_set, local)
+            res = rescore(path, local) if args.rescore else bench(model, edge, args.pause, args.test_set, local, args.prompt)
             path.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"-> {path.relative_to(ROOT)}  {res['totals']}")
 

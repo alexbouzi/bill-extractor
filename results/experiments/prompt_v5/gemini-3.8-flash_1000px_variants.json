@@ -1,0 +1,970 @@
+{
+  "model": "gemini-3.8-flash",
+  "test_set": "variants",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v5",
+  "run_at": "2026-12-12T17:55:29+00:00",
+  "bills": [
+    {
+      "file": "logariasmos_1__blur.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2234,
+      "end_to_end_ms": 2711,
+      "input_tokens": 1766,
+      "output_tokens": 136,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0018345,
+        "eur": 0.00169,
+        "calculation": "1766 × $0.75/1M + 136 × $3.75/1M = $0.001834 × 0.921234 €/$ = €0.001690",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_1__combo.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2706,
+      "end_to_end_ms": 3212,
+      "input_tokens": 1750,
+      "output_tokens": 136,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0018225,
+        "eur": 0.00167895,
+        "calculation": "1750 × $0.75/1M + 136 × $3.75/1M = $0.001823 × 0.921234 €/$ = €0.001679",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_1__perspective.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2188,
+      "end_to_end_ms": 2688,
+      "input_tokens": 1766,
+      "output_tokens": 136,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0018345,
+        "eur": 0.00169,
+        "calculation": "1766 × $0.75/1M + 136 × $3.75/1M = $0.001834 × 0.921234 €/$ = €0.001690",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_1__shadow.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2393,
+      "end_to_end_ms": 2869,
+      "input_tokens": 1766,
+      "output_tokens": 137,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.00183825,
+        "eur": 0.00169346,
+        "calculation": "1766 × $0.75/1M + 137 × $3.75/1M = $0.001838 × 0.921234 €/$ = €0.001693",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "113 62",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_1__sideways.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2607,
+      "end_to_end_ms": 3088,
+      "input_tokens": 1766,
+      "output_tokens": 134,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001827,
+        "eur": 0.00168309,
+        "calculation": "1766 × $0.75/1M + 134 × $3.75/1M = $0.001827 × 0.921234 €/$ = €0.001683",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "100527419-036",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_1__tilt.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2588,
+      "end_to_end_ms": 3076,
+      "input_tokens": 1750,
+      "output_tokens": 136,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0018225,
+        "eur": 0.00167895,
+        "calculation": "1750 × $0.75/1M + 136 × $3.75/1M = $0.001823 × 0.921234 €/$ = €0.001679",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": "1 00527419-03 6",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση ακινήτου:"
+      }
+    },
+    {
+      "file": "logariasmos_2__blur.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2300,
+      "end_to_end_ms": 2843,
+      "input_tokens": 1778,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001881,
+        "eur": 0.00173284,
+        "calculation": "1778 × $0.75/1M + 146 × $3.75/1M = $0.001881 × 0.921234 €/$ = €0.001733",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_2__combo.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2566,
+      "end_to_end_ms": 3041,
+      "input_tokens": 1788,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0018885,
+        "eur": 0.00173975,
+        "calculation": "1788 × $0.75/1M + 146 × $3.75/1M = $0.001888 × 0.921234 €/$ = €0.001740",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_2__perspective.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2352,
+      "end_to_end_ms": 2818,
+      "input_tokens": 1778,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001881,
+        "eur": 0.00173284,
+        "calculation": "1778 × $0.75/1M + 146 × $3.75/1M = $0.001881 × 0.921234 €/$ = €0.001733",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_2__shadow.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2888,
+      "end_to_end_ms": 3423,
+      "input_tokens": 1778,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001881,
+        "eur": 0.00173284,
+        "calculation": "1778 × $0.75/1M + 146 × $3.75/1M = $0.001881 × 0.921234 €/$ = €0.001733",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_2__sideways.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2696,
+      "end_to_end_ms": 3199,
+      "input_tokens": 1778,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001881,
+        "eur": 0.00173284,
+        "calculation": "1778 × $0.75/1M + 146 × $3.75/1M = $0.001881 × 0.921234 €/$ = €0.001733",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_2__tilt.jpg",
+      "provider": "NRG",
+      "form": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "street": "ΣΜΥΡΝΗΣ 22",
+        "postal_code": "13561",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
+      },
+      "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
+          "field": "supply_number",
+          "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2366,
+      "end_to_end_ms": 2846,
+      "input_tokens": 1788,
+      "output_tokens": 144,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001881,
+        "eur": 0.00173284,
+        "calculation": "1788 × $0.75/1M + 144 × $3.75/1M = $0.001881 × 0.921234 €/$ = €0.001733",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
+        "supply_postal_code": "13561",
+        "supply_city": "",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
+        "mailing_postal_code": "13561",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "10721483709",
+        "document_type": "electricity",
+        "supply_address_label": "Δ/νση Μετρητή:"
+      }
+    },
+    {
+      "file": "logariasmos_3__blur.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2247,
+      "end_to_end_ms": 2725,
+      "input_tokens": 1778,
+      "output_tokens": 156,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0019185,
+        "eur": 0.00176739,
+        "calculation": "1778 × $0.75/1M + 156 × $3.75/1M = $0.001919 × 0.921234 €/$ = €0.001767",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "",
+        "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    },
+    {
+      "file": "logariasmos_3__combo.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2885,
+      "end_to_end_ms": 3393,
+      "input_tokens": 1788,
+      "output_tokens": 156,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001926,
+        "eur": 0.0017743,
+        "calculation": "1788 × $0.75/1M + 156 × $3.75/1M = $0.001926 × 0.921234 €/$ = €0.001774",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "",
+        "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    },
+    {
+      "file": "logariasmos_3__perspective.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 3261,
+      "end_to_end_ms": 3741,
+      "input_tokens": 1778,
+      "output_tokens": 164,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0019485,
+        "eur": 0.00179502,
+        "calculation": "1778 × $0.75/1M + 164 × $3.75/1M = $0.001949 × 0.921234 €/$ = €0.001795",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    },
+    {
+      "file": "logariasmos_3__shadow.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 3068,
+      "end_to_end_ms": 3538,
+      "input_tokens": 1778,
+      "output_tokens": 164,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0019485,
+        "eur": 0.00179502,
+        "calculation": "1778 × $0.75/1M + 164 × $3.75/1M = $0.001949 × 0.921234 €/$ = €0.001795",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    },
+    {
+      "file": "logariasmos_3__sideways.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2624,
+      "end_to_end_ms": 3103,
+      "input_tokens": 1778,
+      "output_tokens": 156,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0019185,
+        "eur": 0.00176739,
+        "calculation": "1778 × $0.75/1M + 156 × $3.75/1M = $0.001919 × 0.921234 €/$ = €0.001767",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "",
+        "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    },
+    {
+      "file": "logariasmos_3__tilt.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2743,
+      "end_to_end_ms": 3223,
+      "input_tokens": 1788,
+      "output_tokens": 156,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.001926,
+        "eur": 0.0017743,
+        "calculation": "1788 × $0.75/1M + 156 × $3.75/1M = $0.001926 × 0.921234 €/$ = €0.001774",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "",
+        "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02 5",
+        "document_type": "electricity",
+        "supply_address_label": "Διεύθυνση Παροχής"
+      }
+    }
+  ],
+  "totals": {
+    "fields_correct": "90/90",
+    "input_tokens": 31940,
+    "output_tokens": 2641,
+    "usd": 0.03385875,
+    "eur": 0.03119182
+  }
+}

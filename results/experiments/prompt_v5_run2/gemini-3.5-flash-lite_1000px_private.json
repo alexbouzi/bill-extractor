@@ -1,0 +1,139 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "test_set": "private",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v5",
+  "run_at": "2026-12-12T17:58:33+00:00",
+  "bills": [
+    {
+      "file": "IMG_0638.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1410,
+      "end_to_end_ms": 2517,
+      "input_tokens": 1786,
+      "output_tokens": 215,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0010733,
+        "eur": 0.00098876,
+        "calculation": "1786 × $0.3/1M + 215 × $2.5/1M = $0.001073 × 0.921234 €/$ = €0.000989",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0639.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1150,
+      "end_to_end_ms": 1612,
+      "input_tokens": 1786,
+      "output_tokens": 196,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0010258,
+        "eur": 0.000945,
+        "calculation": "1786 × $0.3/1M + 196 × $2.5/1M = $0.001026 × 0.921234 €/$ = €0.000945",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0640.JPEG",
+      "provider": "Protergia GAS bill (negative test: no electricity supply number)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1150,
+      "end_to_end_ms": 1638,
+      "input_tokens": 1786,
+      "output_tokens": 205,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0010483,
+        "eur": 0.00096573,
+        "calculation": "1786 × $0.3/1M + 205 × $2.5/1M = $0.001048 × 0.921234 €/$ = €0.000966",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": [
+        "document",
+        "supply_number"
+      ]
+    },
+    {
+      "file": "IMG_0641.JPEG",
+      "provider": "ΔΕΗ (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1181,
+      "end_to_end_ms": 1675,
+      "input_tokens": 1786,
+      "output_tokens": 211,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0010633,
+        "eur": 0.00097955,
+        "calculation": "1786 × $0.3/1M + 211 × $2.5/1M = $0.001063 × 0.921234 €/$ = €0.000980",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    }
+  ],
+  "totals": {
+    "fields_correct": "20/20",
+    "input_tokens": 7144,
+    "output_tokens": 827,
+    "usd": 0.0042107,
+    "eur": 0.00387904
+  }
+}

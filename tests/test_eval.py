@@ -25,7 +25,7 @@ def test_launcher_finds_free_port_and_missing_key():
 
 def test_final_results_entry_has_time_tokens_cost_and_calculation(monkeypatch):
     from eval import final_results
-    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None: Fixed("gemini-3.5-flash-lite", CLEAN))
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None, **kw: Fixed("gemini-3.5-flash-lite", CLEAN))
     r = pipeline.run(make_pdf(), "gemini-3.5-flash-lite", 800)
     truth = {f: [r["form"][f]] for f in ("full_name", "street", "postal_code", "city", "supply_number")}
     e = final_results.bill_entry("x.pdf", r, truth)
@@ -35,3 +35,15 @@ def test_final_results_entry_has_time_tokens_cost_and_calculation(monkeypatch):
     assert e["cost_eur"] > 0 and "€/$" in e["calculation"]
     assert out["totals"]["cost_eur"] == e["cost_eur"]
     assert "gemini-3.5-flash-lite" in out["prices_usd_per_1m_tokens"]
+
+
+def test_simulation_reproduces_the_chosen_strategy_without_the_private_answers(monkeypatch, tmp_path):
+    """A reviewer's clone has only the published results: the chosen strategy must still replay on all 25 tests."""
+    import shutil
+    from eval import simulate
+    shutil.copytree(simulate.ROOT / "results" / "benchmark", tmp_path / "results" / "benchmark")
+    monkeypatch.setattr(simulate, "ROOT", tmp_path)
+    by_name = {r["name"]: r for r in simulate.rows()}
+    chosen = by_name["3.5 Flash-Lite → 3.8 αν ⚠ σε κρίσιμο πεδίο"]
+    assert chosen["bills"] == 25 and chosen["escalated"] == 8 and chosen["critical"] == 0
+    assert by_name["3.5 + 3.1 μαζί → 3.8 αν ⚠ ή διαφωνούν"]["skipped"] > 0  # needs values: said in the table

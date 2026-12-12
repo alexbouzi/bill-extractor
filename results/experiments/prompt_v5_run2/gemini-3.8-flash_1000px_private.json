@@ -1,0 +1,139 @@
+{
+  "model": "gemini-3.8-flash",
+  "test_set": "private",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v5",
+  "run_at": "2026-12-12T17:58:50+00:00",
+  "bills": [
+    {
+      "file": "IMG_0638.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 3500,
+      "end_to_end_ms": 3955,
+      "input_tokens": 1786,
+      "output_tokens": 160,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0019395,
+        "eur": 0.00178673,
+        "calculation": "1786 × $0.75/1M + 160 × $3.75/1M = $0.001939 × 0.921234 €/$ = €0.001787",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0639.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 3876,
+      "end_to_end_ms": 4351,
+      "input_tokens": 1786,
+      "output_tokens": 149,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.00189825,
+        "eur": 0.00174873,
+        "calculation": "1786 × $0.75/1M + 149 × $3.75/1M = $0.001898 × 0.921234 €/$ = €0.001749",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0640.JPEG",
+      "provider": "Protergia GAS bill (negative test: no electricity supply number)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2313,
+      "end_to_end_ms": 2788,
+      "input_tokens": 1786,
+      "output_tokens": 149,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.00189825,
+        "eur": 0.00174873,
+        "calculation": "1786 × $0.75/1M + 149 × $3.75/1M = $0.001898 × 0.921234 €/$ = €0.001749",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": [
+        "document",
+        "supply_number"
+      ]
+    },
+    {
+      "file": "IMG_0641.JPEG",
+      "provider": "ΔΕΗ (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2631,
+      "end_to_end_ms": 3088,
+      "input_tokens": 1786,
+      "output_tokens": 157,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.00192825,
+        "eur": 0.00177637,
+        "calculation": "1786 × $0.75/1M + 157 × $3.75/1M = $0.001928 × 0.921234 €/$ = €0.001776",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    }
+  ],
+  "totals": {
+    "fields_correct": "20/20",
+    "input_tokens": 7144,
+    "output_tokens": 615,
+    "usd": 0.00766425,
+    "eur": 0.00706056
+  }
+}

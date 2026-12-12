@@ -34,7 +34,7 @@ class Fixed:
         self.model, self.fields = model, fields
         self.images_seen: list[int] = []
 
-    def extract(self, images, prompt):
+    def extract(self, images, prompt, schema=None):
         self.images_seen.append(len(images))
         return ExtractionResult(fields=self.fields, model=self.model, input_tokens=1000, output_tokens=100, latency_ms=5)
 
@@ -45,5 +45,5 @@ class Down:
     def __init__(self, model: str = "down"):
         self.model = model
 
-    def extract(self, images, prompt):
+    def extract(self, images, prompt, schema=None):
         raise ExtractionError("503")

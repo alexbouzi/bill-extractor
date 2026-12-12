@@ -6,20 +6,20 @@ Read only the file you need; this map says which.
 ## Where things are
 | Need to change… | File |
 |---|---|
-| What the model is told | `app/prompts/extract_v3.md` (current; new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`) |
-| Fields returned by the model | `app/schema.py` (`BillFields`) |
+| What the model is told | `app/prompts/extract_v5.md` (current; new version = new file, bump `PROMPT_VERSION` in `app/pipeline.py`; results in `results/experiments/prompt_v5/`) |
+| Fields returned by the model | `app/schema.py` (`BillFields` for v3, `BillFieldsV5` adds `document_type`, `supply_address_label`; `schema_for(prompt_version)`) |
 | Model call for Claude / Gemini / OpenAI | `app/providers/{claude,gemini,openai}_provider.py` |
 | Add a model or provider | skill `.claude/skills/add-provider` |
 | Image size / PDF pages sent | `app/preprocess.py` |
-| Rules after the model (format, warnings) | `app/validate.py` |
+| Rules after the model (format, warnings), submit checks, merge after escalation | `app/validate.py` (`build_form`, `check_submission`, `merge_escalation`) |
 | Page-1-then-all-pages, fallback chain, cheap-then-escalate | `app/pipeline.py` (shared by web app and benchmark); escalation rule `app/validate.py::needs_escalation` |
 | Compare strategies offline | `eval/simulate.py` (used by `eval/summarize.py`) |
 | Prices, EUR rate | `app/pricing.json` |
 | HTTP endpoints, upload limits, log line per request | `app/main.py` · UI: `app/static/index.html` |
-| Stored submissions | `app/storage.py` (SQLite, file never stored, only known meta keys) |
+| Stored submissions | `app/storage.py` (SQLite: `extractions` kept 24 h, `submissions` one per `extraction_id`; file never stored, only known meta keys) |
 | One-click start for reviewers | `run.py` (+ `start.bat`, `start.sh`) |
 | Model comparison table | `eval/summarize.py` reads `results/benchmark/*.json` → `results/SUMMARY.md` |
-| Try a new prompt/model without touching the comparison | `python -m eval.run_benchmark --out <name>` → `results/experiments/<name>/` |
+| Try a new prompt/model without touching the comparison | `python -m eval.run_benchmark --prompt <version> --out <name>` → `results/experiments/<name>/`; run twice (model variance) |
 | Old runs (earlier prompts) | `results/archive/` |
 | Part A deliverable (3 bills, app config) | `eval/final_results.py` → `results/final_3_bills.json` |
 | Part B answers / PDF | `docs/PART_B.md` → `python docs/build_pdf.py` |
@@ -39,7 +39,9 @@ Read only the file you need; this map says which.
 
 ## Debugging
 - App logs one line per upload: `extract id=<request_id> kind pages model called escalated failed_models warnings tokens eur time_ms model_ms`. No personal data in logs.
-- The UI meta and the stored submission carry the same `request_id`.
+- The UI meta, the error message shown to the user and the stored submission carry the same `request_id` (= `extraction_id`).
+- `meta.attempts` lists every model call (model, ok/error, ms); `cost_complete=false` means a failed call may have been billed.
+- One extraction has a 45 s deadline (`pipeline.DEADLINE_S`); models without a key are skipped. Error text never contains the model's answer (PII).
 
 ## Commands
 - Tests (offline, free): `.venv/Scripts/python -m pytest -q`

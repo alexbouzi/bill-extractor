@@ -36,11 +36,12 @@ def index():
 @app.post("/api/extract")
 def extract(file: UploadFile = File(...)):
     # Sync def: FastAPI runs it in a thread pool, so the slow model call does not block others.
-    rid = uuid.uuid4().hex[:8]  # ties the log line to what the user saw
+    rid = uuid.uuid4().hex[:12]  # extraction id: ties the log line, the page and the submission together
     data = file.file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         log.warning("extract id=%s rejected=too_large bytes>%d", rid, MAX_BYTES)
         raise HTTPException(413, "Το αρχείο ξεπερνά τα 10 MB.")
+    failed = f"Η αυτόματη ανάγνωση απέτυχε (κωδικός {rid}). Συμπλήρωσε τα πεδία με το χέρι."
     try:
         kind = preprocess.sniff(data)
         pages = preprocess.page_count(data)
@@ -49,27 +50,44 @@ def extract(file: UploadFile = File(...)):
         log.warning("extract id=%s rejected=unsupported bytes=%d reason=%r", rid, len(data), str(e))
         raise HTTPException(415, str(e))
     except ExtractionError as e:
-        # The user can still fill the form by hand.
+        # Provider messages hold only codes, never model output. The page gets a plain message and the id.
         log.error("extract id=%s failed bytes=%d errors=%r", rid, len(data), str(e))
-        raise HTTPException(502, f"Η αυτόματη ανάγνωση απέτυχε: {e}")
+        raise HTTPException(502, failed)
+    except Exception as e:  # noqa: BLE001 - anything else: still a usable page (manual entry), no stack trace out
+        log.error("extract id=%s crashed type=%s", rid, type(e).__name__)
+        raise HTTPException(502, failed)
     m = result["meta"]
     m["request_id"] = rid
+    storage.save_extraction(rid, result["form"], m)
     log.info("extract id=%s kind=%s pages=%d model=%s called=%s escalated=%s failed_models=%d "
-             "warnings=%s tokens=%d/%d eur=%s time_ms=%d model_ms=%d",
+             "warnings=%s doc=%s tokens=%d/%d eur=%s cost_complete=%s time_ms=%d model_ms=%d",
              rid, kind, pages, m["model"], ",".join(m["models_called"]), ",".join(m["escalated"]) or "-",
              len(m["errors"]), ",".join(sorted({w["field"] for w in result["warnings"]})) or "-",
-             m["input_tokens"], m["output_tokens"], (m["cost"] or {}).get("eur"), m["response_time_ms"], m["model_time_ms"])
+             m["document_type"] or "-", m["input_tokens"], m["output_tokens"], (m["cost"] or {}).get("eur"),
+             m["cost_complete"], m["response_time_ms"], m["model_time_ms"])
     return result
+
+
+def _reject(status: int, message: str, fields: list[str] = (), confirm: str | None = None):
+    raise HTTPException(status, {"message": message, "fields": list(fields), **({"confirm": confirm} if confirm else {})})
 
 
 @app.post("/api/submit")
 def submit(sub: Submission):
-    form = sub.form.model_dump()
-    errors = [k for k, v in form.items() if not v.strip()]
-    if errors:
-        raise HTTPException(422, {"message": "Συμπλήρωσε όλα τα πεδία.", "fields": errors})
-    if validate.format_postal_code(form["postal_code"])[1]:
-        raise HTTPException(422, {"message": "Ο ΤΚ πρέπει να έχει 5 ψηφία.", "fields": ["postal_code"]})
-    sub_id, corrected = storage.save(sub.extracted_form.model_dump(), form, sub.meta)
-    log.info("submit id=%s request=%s corrected=%s", sub_id, sub.meta.get("request_id", "-"), ",".join(corrected) or "-")
-    return {"id": sub_id, "corrected_fields": corrected}
+    # The same rules as the form's warnings, enforced here: the page's checks can be bypassed.
+    form, bad, message, confirm = validate.check_submission(sub.form.model_dump(), sub.confirmed)
+    if bad:
+        _reject(422, message, bad, confirm)
+    if sub.extraction_id:
+        found = storage.get_extraction(sub.extraction_id)
+        if not found:
+            _reject(404, "Η ανάγνωση δεν βρέθηκε ή έληξε (24 ώρες). Ανέβασε ξανά τον λογαριασμό.")
+        if found[1].get("document_type") == "other":
+            _reject(422, validate.NOT_ELECTRICITY)
+    try:
+        sub_id, corrected, repeated = storage.save(form, sub.extraction_id)
+    except storage.Conflict:
+        _reject(409, "Αυτός ο λογαριασμός έχει ήδη υποβληθεί με άλλα στοιχεία.")
+    log.info("submit id=%s extraction=%s corrected=%s repeated=%s", sub_id, sub.extraction_id or "manual",
+             ",".join(corrected) or "-", repeated)
+    return {"id": sub_id, "corrected_fields": corrected, "already_submitted": repeated}
