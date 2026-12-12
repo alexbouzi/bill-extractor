@@ -1,9 +1,9 @@
 {
-  "model": "gemini-3.8-flash",
+  "model": "gpt-6.1-terra",
   "test_set": "samples",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T11:26:25+00:00",
+  "run_at": "2026-12-11T14:29:55+00:00",
   "bills": [
     {
       "file": "logariasmos_1.pdf",
@@ -24,15 +24,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 3460,
-      "input_tokens": 1654,
-      "output_tokens": 114,
+      "response_time_ms": 3625,
+      "input_tokens": 1508,
+      "output_tokens": 160,
       "api_calls": 1,
       "cost": {
-        "usd": 0.001668,
-        "eur": 0.00153662,
-        "calculation": "1654 × $0.75/1M + 114 × $3.75/1M = $0.001668 × 0.921234 €/$ = €0.001537",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "usd": 0.002308,
+        "eur": 0.00212621,
+        "calculation": "1508 × $1.0/1M + 160 × $5.0/1M = $0.002308 × 0.921234 €/$ = €0.002126",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -59,7 +59,7 @@
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
         "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
@@ -80,15 +80,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2914,
-      "input_tokens": 1666,
-      "output_tokens": 124,
+      "response_time_ms": 4120,
+      "input_tokens": 1547,
+      "output_tokens": 241,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0017145,
-        "eur": 0.00157946,
-        "calculation": "1666 × $0.75/1M + 124 × $3.75/1M = $0.001714 × 0.921234 €/$ = €0.001579",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "usd": 0.002752,
+        "eur": 0.00253524,
+        "calculation": "1547 × $1.0/1M + 241 × $5.0/1M = $0.002752 × 0.921234 €/$ = €0.002535",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -101,7 +101,7 @@
         "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
         "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
@@ -127,15 +127,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 3311,
-      "input_tokens": 1666,
-      "output_tokens": 143,
+      "response_time_ms": 4053,
+      "input_tokens": 1547,
+      "output_tokens": 256,
       "api_calls": 1,
       "cost": {
-        "usd": 0.00178575,
-        "eur": 0.00164509,
-        "calculation": "1666 × $0.75/1M + 143 × $3.75/1M = $0.001786 × 0.921234 €/$ = €0.001645",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
+        "usd": 0.002827,
+        "eur": 0.00260433,
+        "calculation": "1547 × $1.0/1M + 256 × $5.0/1M = $0.002827 × 0.921234 €/$ = €0.002604",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -158,9 +158,10 @@
   ],
   "totals": {
     "fields_correct": "15/15",
-    "input_tokens": 4986,
-    "output_tokens": 381,
-    "usd": 0.00516825,
-    "eur": 0.00476117
-  }
+    "input_tokens": 4602,
+    "output_tokens": 657,
+    "usd": 0.007887,
+    "eur": 0.00726578
+  },
+  "rescored_at": "2026-12-12T17:23:09+00:00"
 }

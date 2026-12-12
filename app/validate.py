@@ -74,7 +74,10 @@ def build_form(f: BillFields) -> tuple[dict, list[dict]]:
         warn("street", f"Η διεύθυνση παροχής ({f.supply_street}) διαφέρει από τη διεύθυνση "
                        f"αλληλογραφίας ({f.mailing_street}). Η σύμβαση γίνεται στη διεύθυνση παροχής.")
 
-    city = format_city(f.supply_city, f.supply_area) or f.mailing_city
+    city = format_city(f.supply_city, f.supply_area)
+    if not city and f.mailing_city:
+        city = f.mailing_city
+        warn("city", "Δεν βρέθηκε περιοχή παροχής. Μπήκε η περιοχή αλληλογραφίας: έλεγξέ την.")
     names = [p.strip() for p in city.split("/")]
     if city and f.mailing_city and not any(same_place(n, f.mailing_city) for n in names):
         same_address = (norm(f.supply_street) == norm(f.mailing_street)
@@ -86,6 +89,8 @@ def build_form(f: BillFields) -> tuple[dict, list[dict]]:
             warn("city", f"Η περιοχή της παροχής ({city}) διαφέρει από την περιοχή αλληλογραφίας ({f.mailing_city}).")
 
     postal_code, msg = format_postal_code(f.supply_postal_code or f.mailing_postal_code)
+    if not msg and not f.supply_postal_code.strip():
+        msg = "Δεν βρέθηκε ΤΚ παροχής. Μπήκε ο ΤΚ αλληλογραφίας: έλεγξέ τον."
     warn("postal_code", msg)
     supply_number, msg = format_supply_number(f.supply_number)
     warn("supply_number", msg)

@@ -1,0 +1,137 @@
+{
+  "model": "gpt-6-luna",
+  "test_set": "private",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v3",
+  "run_at": "2026-12-11T14:32:15+00:00",
+  "bills": [
+    {
+      "file": "IMG_0638.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "3/5",
+      "response_time_ms": 1838,
+      "input_tokens": 1355,
+      "output_tokens": 152,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002115,
+        "eur": 0.00019484,
+        "calculation": "1355 × $0.1/1M + 152 × $0.5/1M = $0.000211 × 0.921234 €/$ = €0.000195",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0639.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "3/5",
+      "response_time_ms": 1294,
+      "input_tokens": 1355,
+      "output_tokens": 129,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002,
+        "eur": 0.00018425,
+        "calculation": "1355 × $0.1/1M + 129 × $0.5/1M = $0.000200 × 0.921234 €/$ = €0.000184",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
+    },
+    {
+      "file": "IMG_0640.JPEG",
+      "provider": "Protergia GAS bill (negative test: no electricity supply number)",
+      "correct": {
+        "full_name": false,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "4/5",
+      "response_time_ms": 1519,
+      "input_tokens": 1355,
+      "output_tokens": 152,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002115,
+        "eur": 0.00019484,
+        "calculation": "1355 × $0.1/1M + 152 × $0.5/1M = $0.000211 × 0.921234 €/$ = €0.000195",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": [
+        "supply_number"
+      ]
+    },
+    {
+      "file": "IMG_0641.JPEG",
+      "provider": "ΔΕΗ (photo of screen)",
+      "correct": {
+        "full_name": false,
+        "street": false,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "2/5",
+      "response_time_ms": 1467,
+      "input_tokens": 1355,
+      "output_tokens": 146,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0002085,
+        "eur": 0.00019208,
+        "calculation": "1355 × $0.1/1M + 146 × $0.5/1M = $0.000208 × 0.921234 €/$ = €0.000192",
+        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    }
+  ],
+  "totals": {
+    "fields_correct": "12/20",
+    "input_tokens": 5420,
+    "output_tokens": 579,
+    "usd": 0.0008315,
+    "eur": 0.00076601
+  },
+  "rescored_at": "2026-12-12T17:23:16+00:00"
+}

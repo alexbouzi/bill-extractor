@@ -29,6 +29,8 @@ th, td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; text-ali
 th { background: #eee; }
 code { font-family: Consolas, monospace; font-size: 9pt; background: #f3f3f3; padding: 0 2px; }
 .mermaid { text-align: center; margin: 10px 0; page-break-inside: avoid; }
+.mermaid svg { max-height: 9cm; }
+p:has(+ .mermaid) { page-break-after: avoid; }
 hr { border: 0; border-top: 1px solid #ccc; margin: 18px 0; }
 a { color: #0645ad; text-decoration: none; }
 @page { size: A4; margin: 16mm 14mm; }

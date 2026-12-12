@@ -25,7 +25,8 @@ def bill_entry(name: str, r: dict, truth: dict) -> dict:
         "correct_vs_ground_truth": f"{sum(s.values())}/{len(FIELDS)}",
         "models_called": m["models_called"],
         "escalated_because": m["escalated"],
-        "response_time_ms": m["latency_ms"],
+        "response_time_ms": m["response_time_ms"],
+        "model_time_ms": m["model_time_ms"],
         "input_tokens": m["input_tokens"],
         "output_tokens": m["output_tokens"],
         "cost_usd": m["cost"]["usd"],
@@ -40,7 +41,9 @@ def build(entries: list[dict], config: dict) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "app_config": config,
         "prompt_version": pipeline.PROMPT_VERSION,
-        "how_to_read": ("response_time_ms = time of the model call(s) only. cost = input_tokens × input price + "
+        "how_to_read": ("response_time_ms = what the user waits for: from receiving the file to the filled form "
+                        "(image preparation, retries and every model call included). model_time_ms = the "
+                        "successful model call(s) only. cost = input_tokens × input price + "
                         "output_tokens × output price, per call, converted to EUR with the ECB rate below. "
                         "A bill escalated to the stronger model lists both calls."),
         "prices_usd_per_1m_tokens": {mod: {k: pricing.PRICES["models"][mod][k] for k in

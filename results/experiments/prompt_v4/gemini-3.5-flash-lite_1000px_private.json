@@ -1,30 +1,31 @@
 {
-  "model": "claude-haiku-5-5",
+  "model": "gemini-3.5-flash-lite",
   "test_set": "private",
   "max_edge_px": 1000,
-  "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:12:05+00:00",
+  "prompt_version": "extract_v4",
+  "run_at": "2026-12-12T17:27:54+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
-        "full_name": false,
-        "street": false,
+        "full_name": true,
+        "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "2/5",
-      "response_time_ms": 2722,
-      "input_tokens": 2042,
-      "output_tokens": 242,
+      "correct_count": "5/5",
+      "response_time_ms": 2558,
+      "end_to_end_ms": 3745,
+      "input_tokens": 1761,
+      "output_tokens": 205,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003252,
-        "eur": 0.00029959,
-        "calculation": "2042 × $0.1/1M + 242 × $0.5/1M = $0.000325 × 0.921234 €/$ = €0.000300",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0010408,
+        "eur": 0.00095882,
+        "calculation": "1761 × $0.3/1M + 205 × $2.5/1M = $0.001041 × 0.921234 €/$ = €0.000959",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -32,30 +33,29 @@
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
       },
-      "warning_fields": [
-        "supply_number"
-      ]
+      "warning_fields": []
     },
     {
       "file": "IMG_0639.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
-        "full_name": false,
+        "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "3/5",
-      "response_time_ms": 1963,
-      "input_tokens": 2042,
-      "output_tokens": 240,
+      "correct_count": "5/5",
+      "response_time_ms": 1378,
+      "end_to_end_ms": 1858,
+      "input_tokens": 1761,
+      "output_tokens": 186,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003242,
-        "eur": 0.00029866,
-        "calculation": "2042 × $0.1/1M + 240 × $0.5/1M = $0.000324 × 0.921234 €/$ = €0.000299",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0009933,
+        "eur": 0.00091506,
+        "calculation": "1761 × $0.3/1M + 186 × $2.5/1M = $0.000993 × 0.921234 €/$ = €0.000915",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -69,22 +69,23 @@
       "file": "IMG_0640.JPEG",
       "provider": "Protergia GAS bill (negative test: no electricity supply number)",
       "correct": {
-        "full_name": false,
+        "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "3/5",
-      "response_time_ms": 2032,
-      "input_tokens": 2042,
-      "output_tokens": 271,
+      "correct_count": "5/5",
+      "response_time_ms": 1675,
+      "end_to_end_ms": 2154,
+      "input_tokens": 1761,
+      "output_tokens": 195,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003397,
-        "eur": 0.00031294,
-        "calculation": "2042 × $0.1/1M + 271 × $0.5/1M = $0.000340 × 0.921234 €/$ = €0.000313",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0010158,
+        "eur": 0.00093579,
+        "calculation": "1761 × $0.3/1M + 195 × $2.5/1M = $0.001016 × 0.921234 €/$ = €0.000936",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -100,22 +101,23 @@
       "file": "IMG_0641.JPEG",
       "provider": "ΔΕΗ (photo of screen)",
       "correct": {
-        "full_name": false,
-        "street": false,
+        "full_name": true,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": false
       },
-      "correct_count": "2/5",
-      "response_time_ms": 1674,
-      "input_tokens": 2042,
-      "output_tokens": 246,
+      "correct_count": "4/5",
+      "response_time_ms": 1981,
+      "end_to_end_ms": 2472,
+      "input_tokens": 1761,
+      "output_tokens": 189,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003272,
-        "eur": 0.00030143,
-        "calculation": "2042 × $0.1/1M + 246 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0010008,
+        "eur": 0.00092197,
+        "calculation": "1761 × $0.3/1M + 189 × $2.5/1M = $0.001001 × 0.921234 €/$ = €0.000922",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -124,15 +126,15 @@
         }
       },
       "warning_fields": [
-        "street"
+        "supply_number"
       ]
     }
   ],
   "totals": {
-    "fields_correct": "10/20",
-    "input_tokens": 8168,
-    "output_tokens": 999,
-    "usd": 0.0013163,
-    "eur": 0.00121262
+    "fields_correct": "19/20",
+    "input_tokens": 7044,
+    "output_tokens": 775,
+    "usd": 0.0040507,
+    "eur": 0.00373164
   }
 }

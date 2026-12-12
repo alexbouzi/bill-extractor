@@ -7,6 +7,7 @@
    critical field, empty field) the escalation model reads the bill again. See eval/simulate.py.
 """
 import os
+import time
 from pathlib import Path
 
 from app import preprocess, pricing, validate
@@ -82,16 +83,20 @@ def run_configured(data: bytes) -> dict:
 
 
 def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escalation_model: str | None = None) -> dict:
+    start = time.perf_counter()
     errors: list[str] = []
     chain = [model] + [m for m in _as_list(fallback_models) if m != model]
     used, calls, form, warnings = _first_that_answers(data, chain, max_edge, errors)
 
     reasons, escalation_error = [], None
-    if escalation_model and used != escalation_model:
+    # Escalate only the primary model's answer: if a fallback answered, the primary provider is struggling,
+    # and the fallback models are already the strong ones.
+    if escalation_model and used == model and used != escalation_model:
         reasons = validate.needs_escalation(form, warnings)
         if reasons:
             try:
-                esc_calls, form, warnings = _extract(data, escalation_model, max_edge)
+                # The cheap answer is ready: one quick retry, not a long backoff, before falling back to it.
+                esc_calls, form, warnings = _extract(data, escalation_model, max_edge, FAST_FAIL_RETRIES)
                 calls += esc_calls
                 used = escalation_model
             except ExtractionError as e:
@@ -110,7 +115,9 @@ def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escal
             "prompt_version": PROMPT_VERSION,
             "max_edge_px": max_edge,
             "calls": len(calls),
-            "latency_ms": sum(c.latency_ms for c in calls),
+            # What the user waits for (image prep, retries, failed models included) vs the successful model calls.
+            "response_time_ms": round((time.perf_counter() - start) * 1000),
+            "model_time_ms": sum(c.latency_ms for c in calls),
             "input_tokens": sum(c.input_tokens for c in calls),
             "output_tokens": sum(c.output_tokens for c in calls),
             "cost": _total_cost(calls),

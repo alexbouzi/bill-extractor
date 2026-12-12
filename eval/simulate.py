@@ -4,7 +4,7 @@ A cascade calls a cheap model first and a stronger one only when the cheap answe
 Every strategy is replayed on the same 25 tests from the saved per-model answers, so the numbers
 are what each strategy would have produced on those bills.
 
-Usage: python -m eval.simulate   (needs results/*_1000px*.json; real photos also need eval/private/results/)
+Usage: python -m eval.simulate   (needs results/benchmark/*_1000px*.json; real photos also need eval/private/results/)
 """
 import json
 from pathlib import Path
@@ -17,14 +17,17 @@ BILLS_PER_MONTH = 30_000
 PRICE_2027 = {"gemini-3.8-flash": 2.0}  # 3.8 Flash list price doubles on 2027-01-01
 
 
-def load(model: str) -> dict:
-    """file name -> bill result, over all test sets (real photos from the local, unredacted copy)."""
+def load(model: str, folder: str = "benchmark", local_dir: str = "") -> dict:
+    """file name -> bill result, over all test sets (real photos from the local, unredacted copy).
+
+    folder: "benchmark" or "experiments/<name>" under results/; local_dir: matching subfolder of eval/private/results/.
+    """
     out = {}
     for suffix in ("", "_variants"):
-        path = ROOT / "results" / f"{model}_{EDGE}px{suffix}.json"
+        path = ROOT / "results" / folder / f"{model}_{EDGE}px{suffix}.json"
         if path.exists():
             out |= {b["file"]: b for b in json.loads(path.read_text(encoding="utf-8"))["bills"]}
-    local = ROOT / "eval" / "private" / "results" / f"{model}_{EDGE}px.json"
+    local = ROOT / "eval" / "private" / "results" / local_dir / f"{model}_{EDGE}px.json"
     if local.exists():
         out |= {b["file"]: b for b in json.loads(local.read_text(encoding="utf-8"))}
     return out

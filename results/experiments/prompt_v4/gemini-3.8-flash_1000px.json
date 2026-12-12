@@ -1,9 +1,9 @@
 {
-  "model": "claude-sonnet-5-5",
+  "model": "gemini-3.8-flash",
   "test_set": "samples",
   "max_edge_px": 1000,
-  "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T11:26:10+00:00",
+  "prompt_version": "extract_v4",
+  "run_at": "2026-12-12T17:25:14+00:00",
   "bills": [
     {
       "file": "logariasmos_1.pdf",
@@ -24,15 +24,16 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2310,
-      "input_tokens": 2186,
-      "output_tokens": 190,
+      "response_time_ms": 2365,
+      "end_to_end_ms": 2842,
+      "input_tokens": 1741,
+      "output_tokens": 130,
       "api_calls": 1,
       "cost": {
-        "usd": 0.006272,
-        "eur": 0.00577798,
-        "calculation": "2186 × $2.0/1M + 190 × $10.0/1M = $0.006272 × 0.921234 €/$ = €0.005778",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usd": 0.00179325,
+        "eur": 0.001652,
+        "calculation": "1741 × $0.75/1M + 130 × $3.75/1M = $0.001793 × 0.921234 €/$ = €0.001652",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -42,6 +43,7 @@
       },
       "extracted_raw": {
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_address_label": "Διεύθυνση ακινήτου:",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
         "supply_city": "",
@@ -59,7 +61,7 @@
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
         "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
@@ -80,15 +82,16 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2221,
-      "input_tokens": 2222,
-      "output_tokens": 210,
+      "response_time_ms": 2308,
+      "end_to_end_ms": 2800,
+      "input_tokens": 1753,
+      "output_tokens": 139,
       "api_calls": 1,
       "cost": {
-        "usd": 0.006544,
-        "eur": 0.00602856,
-        "calculation": "2222 × $2.0/1M + 210 × $10.0/1M = $0.006544 × 0.921234 €/$ = €0.006029",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usd": 0.001836,
+        "eur": 0.00169139,
+        "calculation": "1753 × $0.75/1M + 139 × $3.75/1M = $0.001836 × 0.921234 €/$ = €0.001691",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -98,10 +101,11 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
+        "supply_address_label": "Δ/νση Μετρητή",
         "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
         "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
@@ -127,15 +131,16 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2681,
-      "input_tokens": 2222,
-      "output_tokens": 263,
+      "response_time_ms": 2577,
+      "end_to_end_ms": 3080,
+      "input_tokens": 1753,
+      "output_tokens": 158,
       "api_calls": 1,
       "cost": {
-        "usd": 0.007074,
-        "eur": 0.00651681,
-        "calculation": "2222 × $2.0/1M + 263 × $10.0/1M = $0.007074 × 0.921234 €/$ = €0.006517",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "usd": 0.00190725,
+        "eur": 0.00175702,
+        "calculation": "1753 × $0.75/1M + 158 × $3.75/1M = $0.001907 × 0.921234 €/$ = €0.001757",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -145,6 +150,7 @@
       },
       "extracted_raw": {
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_address_label": "Διεύθυνση Παροχής",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
         "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
@@ -158,9 +164,9 @@
   ],
   "totals": {
     "fields_correct": "15/15",
-    "input_tokens": 6630,
-    "output_tokens": 663,
-    "usd": 0.01989,
-    "eur": 0.01832335
+    "input_tokens": 5247,
+    "output_tokens": 427,
+    "usd": 0.0055365,
+    "eur": 0.00510041
   }
 }

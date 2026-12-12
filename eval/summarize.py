@@ -12,6 +12,7 @@ from eval import simulate
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
+BENCH = RESULTS / "benchmark"
 BILLS_PER_MONTH = 30_000  # ~1,000 bills/day, the volume in the brief
 SETS = {"samples": "PDF άσκησης (3)", "variants": "Συνθετικές φωτο (18)", "private": "Πραγματικές φωτο (4)"}
 FIELDS = {"full_name": "Όνομα", "street": "Διεύθυνση", "postal_code": "ΤΚ", "city": "Πόλη", "supply_number": "Αρ. παροχής"}
@@ -22,7 +23,7 @@ PRICE_NOTES = {"gemini-3.8-flash": "εισαγωγική τιμή έως 31/12/2
 
 def load() -> list[dict]:
     runs = []
-    for path in sorted(RESULTS.glob("*.json")):
+    for path in sorted(BENCH.glob("*.json")):
         r = json.loads(path.read_text(encoding="utf-8"))
         if "max_edge_px" not in r:  # e.g. final_3_bills.json, not a benchmark run
             continue
@@ -155,7 +156,7 @@ def main():
             score[b["file"].split("__")[1].rsplit(".", 1)[0]] += sum(b.get("correct", {}).values())
         out.append(f"| `{m}` | " + " | ".join(str(score[k]) for k in kinds) + " |")
 
-    out += ["", "Αρχεία: `results/<μοντέλο>_<px>px[_variants|_private].json`. Παλαιότερα αποτελέσματα (prompt v2, άλλες αναλύσεις): `results/prompt_v2/`."]
+    out += ["", "Αρχεία: `results/benchmark/<μοντέλο>_<px>px[_variants|_private].json`. Παλαιότερα αποτελέσματα (prompt v2, άλλες αναλύσεις): `results/archive/prompt_v2/`."]
     (RESULTS / "SUMMARY.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 

@@ -1,5 +1,7 @@
 """Data shapes. BillFields = what the model returns; FormData = what the user submits."""
-from pydantic import BaseModel, Field
+import json
+
+from pydantic import BaseModel, Field, field_validator
 
 FORM_FIELDS = ("full_name", "street", "postal_code", "city", "supply_number")
 
@@ -22,17 +24,27 @@ class BillFields(BaseModel):
 
 
 class FormData(BaseModel):
-    full_name: str
-    street: str
-    postal_code: str
-    city: str
-    supply_number: str
+    full_name: str = Field(max_length=200)
+    street: str = Field(max_length=200)
+    postal_code: str = Field(max_length=20)
+    city: str = Field(max_length=200)
+    supply_number: str = Field(max_length=40)
+
+
+MAX_META_BYTES = 20_000  # the app's own meta is ~2 KB; anything larger is not from our page
 
 
 class Submission(BaseModel):
     form: FormData
     extracted_form: FormData
     meta: dict = {}
+
+    @field_validator("meta")
+    @classmethod
+    def meta_is_small(cls, v: dict) -> dict:
+        if len(json.dumps(v, ensure_ascii=False)) > MAX_META_BYTES:
+            raise ValueError("meta too large")
+        return v
 
 
 # Plain JSON schema for providers that take one (Claude, OpenAI strict mode): all fields required strings.

@@ -1,4 +1,4 @@
-"""Run every sample bill through each model once and write results/<model>_<edge>px.json.
+"""Run every sample bill through each model once and write results/benchmark/<model>_<edge>px[_set].json.
 
 Usage:
   python -m eval.run_benchmark --models claude-haiku-5-5 claude-sonnet-5-5 --max-edge 1568
@@ -18,6 +18,8 @@ from app.schema import BillFields
 from app.validate import build_form, digits, norm
 
 ROOT = Path(__file__).resolve().parent.parent
+BENCH = ROOT / "results" / "benchmark"  # one file per model x image size x test set
+LOCAL = ROOT / "eval" / "private" / "results"  # unredacted answers for the real bills (gitignored)
 TRUTH = json.loads((ROOT / "eval" / "ground_truth.json").read_text(encoding="utf-8"))
 FIELDS = ("full_name", "street", "postal_code", "city", "supply_number")
 
@@ -39,8 +41,8 @@ SETS = {
 
 
 def load_set(name: str) -> list[tuple[Path, dict]]:
-    folder, truth_file = SETS[name]
-    truth = {k: v for k, v in json.loads(truth_file.read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    folder = SETS[name][0]
+    truth = load_truth(name)
     if name != "variants":
         files = [folder / k for k in truth]
         missing = [f for f in files if not f.exists()]
@@ -53,11 +55,12 @@ def load_set(name: str) -> list[tuple[Path, dict]]:
     return [(f, truth[f.name.split("__")[0] + ".pdf"]) for f in files]
 
 
-def truth_for(name: str) -> dict:
-    return TRUTH[name.split("__")[0] + ".pdf" if "__" in name else name]
+def load_truth(name: str) -> dict:
+    truth_file = SETS[name][1]
+    return {k: v for k, v in json.loads(truth_file.read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
-def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples") -> dict:
+def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples", local: Path = LOCAL) -> dict:
     bills = []
     for path, truth in load_set(test_set):
         name = path.name
@@ -78,7 +81,8 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
             "warnings": r["warnings"],
             "correct": s,
             "correct_count": f"{sum(s.values())}/{len(FIELDS)}",
-            "response_time_ms": m["latency_ms"],
+            "response_time_ms": m["model_time_ms"],  # model calls only: comparable across models and runs
+            "end_to_end_ms": m["response_time_ms"],
             "input_tokens": m["input_tokens"],
             "output_tokens": m["output_tokens"],
             "api_calls": m["calls"],
@@ -86,19 +90,9 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
             "extracted_raw": r["extracted"],
         })
         print(f"{model} {max_edge}px {name}: {bills[-1]['correct_count']} "
-              f"{m['latency_ms']}ms in={m['input_tokens']} out={m['output_tokens']}")
+              f"{m['model_time_ms']}ms in={m['input_tokens']} out={m['output_tokens']}")
     if test_set == "private":
-        # Full answers stay on this machine (gitignored) for offline analysis.
-        local = ROOT / "eval" / "private" / "results"
-        local.mkdir(exist_ok=True)
-        (local / f"{model}_{max_edge}px.json").write_text(json.dumps(bills, ensure_ascii=False, indent=2), encoding="utf-8")
-        # Published results: scores, costs and which fields were flagged; no personal data.
-        bills = [dict(b) for b in bills]
-        for b in bills:
-            if "warnings" in b:
-                b["warning_fields"] = sorted({w["field"] for w in b["warnings"]})
-            for k in ("form", "warnings", "extracted_raw"):
-                b.pop(k, None)
+        bills = keep_private(bills, model, max_edge, local)
     return {
         "model": model,
         "test_set": test_set,
@@ -108,6 +102,19 @@ def bench(model: str, max_edge: int, pause: float = 0, test_set: str = "samples"
         "bills": bills,
         "totals": totals(bills),
     }
+
+
+def keep_private(bills: list[dict], model: str, max_edge: int, local: Path = LOCAL) -> list[dict]:
+    """Save the full answers on this machine only; return what may be published (no personal data)."""
+    local.mkdir(parents=True, exist_ok=True)
+    (local / f"{model}_{max_edge}px.json").write_text(json.dumps(bills, ensure_ascii=False, indent=2), encoding="utf-8")
+    public = [dict(b) for b in bills]
+    for b in public:
+        if "warnings" in b:
+            b["warning_fields"] = sorted({w["field"] for w in b["warnings"]})
+        for k in ("form", "warnings", "extracted_raw"):
+            b.pop(k, None)
+    return public
 
 
 def totals(bills: list[dict]) -> dict:
@@ -121,15 +128,26 @@ def totals(bills: list[dict]) -> dict:
     }
 
 
-def rescore(path: Path) -> dict:
-    """Re-apply validate.py and scoring to saved model output: no API calls."""
+def rescore(path: Path, local_dir: Path = LOCAL) -> dict:
+    """Re-apply validate.py and scoring to saved model output: no API calls.
+
+    Real bills are rescored from the local unredacted copy, then redacted again.
+    """
     res = json.loads(path.read_text(encoding="utf-8"))
-    for b in res["bills"]:
+    private = res.get("test_set") == "private"
+    local = local_dir / f"{res['model']}_{res['max_edge_px']}px.json"
+    if private and not local.exists():
+        print(f"skip {path.name}: no local copy of the real bills' answers")
+        return res
+    bills = json.loads(local.read_text(encoding="utf-8")) if private else res["bills"]
+    truth = load_truth("private") if private else TRUTH
+    for b in bills:
         if "error" in b:
             continue
         b["form"], b["warnings"] = build_form(BillFields(**b["extracted_raw"]))
-        b["correct"] = score(b["form"], truth_for(b["file"]))
+        b["correct"] = score(b["form"], truth[b["file"].split("__")[0] + ".pdf" if "__" in b["file"] else b["file"]])
         b["correct_count"] = f"{sum(b['correct'].values())}/{len(FIELDS)}"
+    res["bills"] = keep_private(bills, res["model"], res["max_edge_px"], local_dir) if private else bills
     res["totals"] = totals(res["bills"])
     res["rescored_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return res
@@ -143,13 +161,16 @@ def main():
     ap.add_argument("--pause", type=float, default=0, help="seconds between calls")
     ap.add_argument("--set", dest="test_set", choices=list(SETS), default="samples")
     ap.add_argument("--rescore", action="store_true", help="re-validate saved results, no API calls")
+    ap.add_argument("--out", help="write to results/experiments/<OUT>/ instead of results/benchmark/ (e.g. a new prompt)")
     args = ap.parse_args()
-    (ROOT / "results").mkdir(exist_ok=True)
+    out = ROOT / "results" / "experiments" / args.out if args.out else BENCH
+    local = LOCAL / args.out if args.out else LOCAL  # real bills' full answers: always under eval/private/
+    out.mkdir(parents=True, exist_ok=True)
     for model in args.models:
         for edge in args.max_edge:
             suffix = "" if args.test_set == "samples" else f"_{args.test_set}"
-            path = ROOT / "results" / f"{model}_{edge}px{suffix}.json"
-            res = rescore(path) if args.rescore else bench(model, edge, args.pause, args.test_set)
+            path = out / f"{model}_{edge}px{suffix}.json"
+            res = rescore(path, local) if args.rescore else bench(model, edge, args.pause, args.test_set, local)
             path.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
             print(f"-> {path.relative_to(ROOT)}  {res['totals']}")
 

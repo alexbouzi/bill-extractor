@@ -1,9 +1,9 @@
 {
-  "model": "claude-haiku-5-5",
+  "model": "gemini-3.5-flash-lite",
   "test_set": "samples",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T11:25:49+00:00",
+  "run_at": "2026-12-11T11:25:59+00:00",
   "bills": [
     {
       "file": "logariasmos_1.pdf",
@@ -24,15 +24,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2032,
-      "input_tokens": 2186,
-      "output_tokens": 190,
+      "response_time_ms": 1291,
+      "input_tokens": 1654,
+      "output_tokens": 150,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003136,
-        "eur": 0.0002889,
-        "calculation": "2186 × $0.1/1M + 190 × $0.5/1M = $0.000314 × 0.921234 €/$ = €0.000289",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0008712,
+        "eur": 0.00080258,
+        "calculation": "1654 × $0.3/1M + 150 × $2.5/1M = $0.000871 × 0.921234 €/$ = €0.000803",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -49,7 +49,7 @@
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "100527419-036"
       }
     },
     {
@@ -80,15 +80,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1825,
-      "input_tokens": 2222,
-      "output_tokens": 210,
+      "response_time_ms": 1126,
+      "input_tokens": 1666,
+      "output_tokens": 160,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003272,
-        "eur": 0.00030143,
-        "calculation": "2222 × $0.1/1M + 210 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0008998,
+        "eur": 0.00082893,
+        "calculation": "1666 × $0.3/1M + 160 × $2.5/1M = $0.000900 × 0.921234 €/$ = €0.000829",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -115,7 +115,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
-        "city": "ΚΑΛΑΜΑΡΙΑ",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
         "supply_number": "2 21849307-02 5"
       },
       "warnings": [],
@@ -123,19 +123,19 @@
         "full_name": true,
         "street": true,
         "postal_code": true,
-        "city": false,
+        "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1888,
-      "input_tokens": 2222,
-      "output_tokens": 247,
+      "correct_count": "5/5",
+      "response_time_ms": 1354,
+      "input_tokens": 1666,
+      "output_tokens": 181,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0003457,
-        "eur": 0.00031847,
-        "calculation": "2222 × $0.1/1M + 247 × $0.5/1M = $0.000346 × 0.921234 €/$ = €0.000318",
-        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "usd": 0.0009523,
+        "eur": 0.00087729,
+        "calculation": "1666 × $0.3/1M + 181 × $2.5/1M = $0.000952 × 0.921234 €/$ = €0.000877",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -147,7 +147,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
-        "supply_city": "",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
         "supply_area": "ΚΑΛΑΜΑΡΙΑ",
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
@@ -157,10 +157,11 @@
     }
   ],
   "totals": {
-    "fields_correct": "14/15",
-    "input_tokens": 6630,
-    "output_tokens": 647,
-    "usd": 0.0009865,
-    "eur": 0.0009088
-  }
+    "fields_correct": "15/15",
+    "input_tokens": 4986,
+    "output_tokens": 491,
+    "usd": 0.0027233,
+    "eur": 0.0025088
+  },
+  "rescored_at": "2026-12-12T17:23:09+00:00"
 }

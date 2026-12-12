@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:52:55+00:00",
+  "generated_at": "2026-12-12T17:29:35+00:00",
   "app_config": {
     "model": "gemini-3.5-flash-lite",
     "max_edge": 1000,
@@ -7,7 +7,7 @@
     "escalation_model": "gemini-3.8-flash"
   },
   "prompt_version": "extract_v3",
-  "how_to_read": "response_time_ms = time of the model call(s) only. cost = input_tokens × input price + output_tokens × output price, per call, converted to EUR with the ECB rate below. A bill escalated to the stronger model lists both calls.",
+  "how_to_read": "response_time_ms = what the user waits for: from receiving the file to the filled form (image preparation, retries and every model call included). model_time_ms = the successful model call(s) only. cost = input_tokens × input price + output_tokens × output price, per call, converted to EUR with the ECB rate below. A bill escalated to the stronger model lists both calls.",
   "prices_usd_per_1m_tokens": {
     "gemini-3.5-flash-lite": {
       "input_usd_per_mtok": 0.3,
@@ -43,7 +43,8 @@
         "gemini-3.5-flash-lite"
       ],
       "escalated_because": [],
-      "response_time_ms": 1210,
+      "response_time_ms": 2468,
+      "model_time_ms": 1280,
       "input_tokens": 1654,
       "output_tokens": 150,
       "cost_usd": 0.0008712,
@@ -78,12 +79,13 @@
         "⚠ street",
         "⚠ supply_number"
       ],
-      "response_time_ms": 4273,
+      "response_time_ms": 4731,
+      "model_time_ms": 3731,
       "input_tokens": 3332,
-      "output_tokens": 286,
-      "cost_usd": 0.0026218,
-      "cost_eur": 0.00241529,
-      "calculation": "(1666 × $0.3/1M + 160 × $2.5/1M = $0.000900 × 0.921234 €/$ = €0.000829) + (1666 × $0.75/1M + 126 × $3.75/1M = $0.001722 × 0.921234 €/$ = €0.001586) = €0.002415"
+      "output_tokens": 284,
+      "cost_usd": 0.0026143,
+      "cost_eur": 0.00240839,
+      "calculation": "(1666 × $0.3/1M + 160 × $2.5/1M = $0.000900 × 0.921234 €/$ = €0.000829) + (1666 × $0.75/1M + 124 × $3.75/1M = $0.001714 × 0.921234 €/$ = €0.001579) = €0.002408"
     },
     {
       "file": "logariasmos_3.pdf",
@@ -91,29 +93,30 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
-        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
         "supply_number": "2 21849307-02 5"
       },
       "warnings": [],
-      "correct_vs_ground_truth": "5/5",
+      "correct_vs_ground_truth": "4/5",
       "models_called": [
         "gemini-3.5-flash-lite"
       ],
       "escalated_because": [],
-      "response_time_ms": 1220,
+      "response_time_ms": 1604,
+      "model_time_ms": 1110,
       "input_tokens": 1666,
-      "output_tokens": 181,
-      "cost_usd": 0.0009523,
-      "cost_eur": 0.00087729,
-      "calculation": "1666 × $0.3/1M + 181 × $2.5/1M = $0.000952 × 0.921234 €/$ = €0.000877"
+      "output_tokens": 171,
+      "cost_usd": 0.0009273,
+      "cost_eur": 0.00085426,
+      "calculation": "1666 × $0.3/1M + 171 × $2.5/1M = $0.000927 × 0.921234 €/$ = €0.000854"
     }
   ],
   "totals": {
     "bills": 3,
-    "fields_correct": "15/15",
+    "fields_correct": "14/15",
     "input_tokens": 6652,
-    "output_tokens": 617,
-    "cost_eur": 0.00409516,
-    "avg_response_time_ms": 2234
+    "output_tokens": 605,
+    "cost_eur": 0.00406523,
+    "avg_response_time_ms": 2934
   }
 }

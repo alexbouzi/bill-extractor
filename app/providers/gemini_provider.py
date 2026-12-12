@@ -10,7 +10,7 @@ from app.schema import BillFields
 
 RETRIES = 3
 TIMEOUT_MS = 30_000
-RETRYABLE = (429, 500, 503)
+RETRYABLE = (429, 500, 502, 503, 504)  # rate limit, overload, gateway: all temporary
 
 # Extraction is simple: lowest thinking level the model accepts, to save (billed) thinking tokens.
 MODEL_SETTINGS: dict[str, dict] = {
@@ -52,6 +52,7 @@ class GeminiProvider:
                 raise ExtractionError(f"Σφάλμα Gemini API {e.code}: {e.message}") from e
             except httpx.HTTPError as e:  # timeouts and network errors
                 if attempt < self.retries:
+                    time.sleep(2 ** attempt * 2)
                     continue
                 raise ExtractionError(f"Το Gemini δεν απάντησε: {type(e).__name__}") from e
         latency_ms = round((time.perf_counter() - start) * 1000)  # last (successful) attempt only
@@ -60,11 +61,14 @@ class GeminiProvider:
             raise ExtractionError(f"Μη έγκυρη απάντηση από το Gemini: {resp.text!r}")
         usage = resp.usage_metadata
         thoughts = usage.thoughts_token_count or 0
+        # Implicit caching: part of the input may be billed at the lower cached rate. Recorded so the
+        # cost we compute can be checked against the invoice; we price all input at the full rate.
+        cached = usage.cached_content_token_count or 0
         return ExtractionResult(
             fields=resp.parsed,
             model=self.model,
             input_tokens=usage.prompt_token_count or 0,
             output_tokens=(usage.candidates_token_count or 0) + thoughts,  # thinking is billed as output
             latency_ms=latency_ms,
-            extra={"thinking_tokens": thoughts},
+            extra={"thinking_tokens": thoughts, **({"cached_input_tokens": cached} if cached else {})},
         )

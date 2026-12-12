@@ -1,9 +1,9 @@
 {
-  "model": "gpt-6-luna",
+  "model": "claude-haiku-5-5",
   "test_set": "variants",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:30:38+00:00",
+  "run_at": "2026-12-11T11:27:26+00:00",
   "bills": [
     {
       "file": "logariasmos_1__blur.jpg",
@@ -13,26 +13,31 @@
         "street": "ΛΕΥΚΑΔΟΣ 27",
         "postal_code": "11362",
         "city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "1005274190036"
       },
-      "warnings": [],
+      "warnings": [
+        {
+          "field": "supply_number",
+          "message": "Ο αριθμός παροχής έχει 13 ψηφία, ενώ αναμένονται 12."
+        }
+      ],
       "correct": {
         "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": true
+        "supply_number": false
       },
-      "correct_count": "5/5",
-      "response_time_ms": 1710,
-      "input_tokens": 1508,
-      "output_tokens": 112,
+      "correct_count": "4/5",
+      "response_time_ms": 2473,
+      "input_tokens": 2186,
+      "output_tokens": 186,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002068,
-        "eur": 0.00019051,
-        "calculation": "1508 × $0.1/1M + 112 × $0.5/1M = $0.000207 × 0.921234 €/$ = €0.000191",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003116,
+        "eur": 0.00028706,
+        "calculation": "2186 × $0.1/1M + 186 × $0.5/1M = $0.000312 × 0.921234 €/$ = €0.000287",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -44,12 +49,12 @@
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03-6"
+        "supply_number": "1005274190036"
       }
     },
     {
@@ -71,15 +76,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1214,
-      "input_tokens": 1585,
-      "output_tokens": 112,
+      "response_time_ms": 1658,
+      "input_tokens": 2258,
+      "output_tokens": 190,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002145,
-        "eur": 0.0001976,
-        "calculation": "1585 × $0.1/1M + 112 × $0.5/1M = $0.000215 × 0.921234 €/$ = €0.000198",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003208,
+        "eur": 0.00029553,
+        "calculation": "2258 × $0.1/1M + 190 × $0.5/1M = $0.000321 × 0.921234 €/$ = €0.000296",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -91,12 +96,12 @@
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03-6"
+        "supply_number": "1 00527419-03 6"
       }
     },
     {
@@ -107,26 +112,31 @@
         "street": "ΛΕΥΚΑΔΟΣ 27",
         "postal_code": "11362",
         "city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "1005274190036"
       },
-      "warnings": [],
+      "warnings": [
+        {
+          "field": "supply_number",
+          "message": "Ο αριθμός παροχής έχει 13 ψηφία, ενώ αναμένονται 12."
+        }
+      ],
       "correct": {
         "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": true
+        "supply_number": false
       },
-      "correct_count": "5/5",
-      "response_time_ms": 3109,
-      "input_tokens": 1508,
-      "output_tokens": 112,
+      "correct_count": "4/5",
+      "response_time_ms": 1785,
+      "input_tokens": 2186,
+      "output_tokens": 186,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002068,
-        "eur": 0.00019051,
-        "calculation": "1508 × $0.1/1M + 112 × $0.5/1M = $0.000207 × 0.921234 €/$ = €0.000191",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003116,
+        "eur": 0.00028706,
+        "calculation": "2186 × $0.1/1M + 186 × $0.5/1M = $0.000312 × 0.921234 €/$ = €0.000287",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -138,12 +148,12 @@
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "1005274190036"
       }
     },
     {
@@ -165,15 +175,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1269,
-      "input_tokens": 1508,
-      "output_tokens": 112,
+      "response_time_ms": 2050,
+      "input_tokens": 2186,
+      "output_tokens": 190,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002068,
-        "eur": 0.00019051,
-        "calculation": "1508 × $0.1/1M + 112 × $0.5/1M = $0.000207 × 0.921234 €/$ = €0.000191",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003136,
+        "eur": 0.0002889,
+        "calculation": "2186 × $0.1/1M + 190 × $0.5/1M = $0.000314 × 0.921234 €/$ = €0.000289",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -185,8 +195,8 @@
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
@@ -201,9 +211,14 @@
         "street": "ΛΕΥΚΑΔΟΣ 27",
         "postal_code": "11362",
         "city": "ΑΘΗΝΑ",
-        "supply_number": "1 00362741-90 3"
+        "supply_number": "1 005274419-03 6"
       },
-      "warnings": [],
+      "warnings": [
+        {
+          "field": "supply_number",
+          "message": "Ο αριθμός παροχής έχει 13 ψηφία, ενώ αναμένονται 12."
+        }
+      ],
       "correct": {
         "full_name": true,
         "street": true,
@@ -212,62 +227,15 @@
         "supply_number": false
       },
       "correct_count": "4/5",
-      "response_time_ms": 3202,
-      "input_tokens": 1508,
-      "output_tokens": 118,
+      "response_time_ms": 1819,
+      "input_tokens": 2186,
+      "output_tokens": 198,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002098,
-        "eur": 0.00019327,
-        "calculation": "1508 × $0.1/1M + 118 × $0.5/1M = $0.000210 × 0.921234 €/$ = €0.000193",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
-        "price_checked": "2026-12-11",
-        "fx": {
-          "rate": 0.921234,
-          "date": "2026-12-10",
-          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
-        }
-      },
-      "extracted_raw": {
-        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
-        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
-        "supply_postal_code": "113 62",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "ΑΘΗΝΑ",
-        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
-        "mailing_postal_code": "113 62",
-        "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 003627419-03"
-      }
-    },
-    {
-      "file": "logariasmos_1__tilt.jpg",
-      "provider": "ΔΕΗ",
-      "form": {
-        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
-        "street": "ΛΕΥΚΑΔΟΣ 27",
-        "postal_code": "11362",
-        "city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
-      },
-      "warnings": [],
-      "correct": {
-        "full_name": true,
-        "street": true,
-        "postal_code": true,
-        "city": true,
-        "supply_number": true
-      },
-      "correct_count": "5/5",
-      "response_time_ms": 1154,
-      "input_tokens": 1585,
-      "output_tokens": 112,
-      "api_calls": 1,
-      "cost": {
-        "usd": 0.0002145,
-        "eur": 0.0001976,
-        "calculation": "1585 × $0.1/1M + 112 × $0.5/1M = $0.000215 × 0.921234 €/$ = €0.000198",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003176,
+        "eur": 0.00029258,
+        "calculation": "2186 × $0.1/1M + 198 × $0.5/1M = $0.000318 × 0.921234 €/$ = €0.000293",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -279,12 +247,64 @@
         "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
         "supply_street": "ΛΕΥΚΑΔΟΣ 27",
         "supply_postal_code": "11362",
-        "supply_city": "ΑΘΗΝΑ",
-        "supply_area": "",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
         "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
         "mailing_postal_code": "11362",
         "mailing_city": "ΑΘΗΝΑ",
-        "supply_number": "1 00527419-03 6"
+        "supply_number": "1 005274419-03 6"
+      }
+    },
+    {
+      "file": "logariasmos_1__tilt.jpg",
+      "provider": "ΔΕΗ",
+      "form": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "street": "ΛΕΥΚΑΔΟΣ 27",
+        "postal_code": "11362",
+        "city": "ΑΘΗΝΑ",
+        "supply_number": ""
+      },
+      "warnings": [
+        {
+          "field": "supply_number",
+          "message": "Δεν βρέθηκε αριθμός παροχής."
+        }
+      ],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": false
+      },
+      "correct_count": "4/5",
+      "response_time_ms": 1913,
+      "input_tokens": 2258,
+      "output_tokens": 180,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003158,
+        "eur": 0.00029093,
+        "calculation": "2258 × $0.1/1M + 180 × $0.5/1M = $0.000316 × 0.921234 €/$ = €0.000291",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ",
+        "supply_street": "ΛΕΥΚΑΔΟΣ 27",
+        "supply_postal_code": "11362",
+        "supply_city": "",
+        "supply_area": "ΑΘΗΝΑ",
+        "mailing_street": "ΛΕΥΚΑΔΟΣ 27",
+        "mailing_postal_code": "11362",
+        "mailing_city": "ΑΘΗΝΑ",
+        "supply_number": ""
       }
     },
     {
@@ -292,12 +312,16 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΖΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
         "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
         {
           "field": "supply_number",
           "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
@@ -305,21 +329,21 @@
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1253,
-      "input_tokens": 1547,
-      "output_tokens": 122,
+      "correct_count": "5/5",
+      "response_time_ms": 2113,
+      "input_tokens": 2222,
+      "output_tokens": 210,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002157,
-        "eur": 0.00019871,
-        "calculation": "1547 × $0.1/1M + 122 × $0.5/1M = $0.000216 × 0.921234 €/$ = €0.000199",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2222 × $0.1/1M + 210 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -329,11 +353,11 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΖΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
         "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
-        "mailing_street": "ΖΜΥΡΝΗΣ 14",
+        "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
         "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1-07214837-09"
@@ -344,12 +368,16 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΣΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "city": "ΑΓ ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
         {
           "field": "supply_number",
           "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
@@ -357,21 +385,21 @@
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1417,
-      "input_tokens": 1585,
-      "output_tokens": 126,
+      "correct_count": "5/5",
+      "response_time_ms": 1658,
+      "input_tokens": 2258,
+      "output_tokens": 208,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002215,
-        "eur": 0.00020405,
-        "calculation": "1585 × $0.1/1M + 126 × $0.5/1M = $0.000222 × 0.921234 €/$ = €0.000204",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003298,
+        "eur": 0.00030382,
+        "calculation": "2258 × $0.1/1M + 208 × $0.5/1M = $0.000330 × 0.921234 €/$ = €0.000304",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -381,13 +409,13 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΣΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
-        "mailing_city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "mailing_city": "ΑΓ ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1-07214837-09"
       }
     },
@@ -396,12 +424,16 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΣΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
         {
           "field": "supply_number",
           "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
@@ -409,21 +441,21 @@
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1172,
-      "input_tokens": 1547,
-      "output_tokens": 122,
+      "correct_count": "5/5",
+      "response_time_ms": 2204,
+      "input_tokens": 2222,
+      "output_tokens": 210,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002157,
-        "eur": 0.00019871,
-        "calculation": "1547 × $0.1/1M + 122 × $0.5/1M = $0.000216 × 0.921234 €/$ = €0.000199",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2222 × $0.1/1M + 210 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -433,13 +465,13 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΣΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
-        "mailing_city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "supply_number": "1-07214837-09"
       }
     },
@@ -448,12 +480,16 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΣΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ / ΑΓ.ΑΝΑΡΓΥΡΩΝ",
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΩΝ",
         "supply_number": "1 07214837-09"
       },
       "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
         {
           "field": "supply_number",
           "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
@@ -461,21 +497,21 @@
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": false,
         "supply_number": true
       },
-      "correct_count": "3/5",
-      "response_time_ms": 1374,
-      "input_tokens": 1547,
-      "output_tokens": 122,
+      "correct_count": "4/5",
+      "response_time_ms": 2410,
+      "input_tokens": 2222,
+      "output_tokens": 210,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002157,
-        "eur": 0.00019871,
-        "calculation": "1547 × $0.1/1M + 122 × $0.5/1M = $0.000216 × 0.921234 €/$ = €0.000199",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2222 × $0.1/1M + 210 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -485,10 +521,10 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΣΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΩΝ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
         "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΩΝ",
@@ -500,34 +536,38 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΣΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
-        "supply_number": "100070021214837309"
+        "city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "07451936"
       },
       "warnings": [
         {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
+        {
           "field": "supply_number",
-          "message": "Ο αριθμός παροχής έχει 18 ψηφία, ενώ αναμένονται 12."
+          "message": "Ο αριθμός παροχής έχει 8 ψηφία, ενώ αναμένονται 12."
         }
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": false
       },
-      "correct_count": "3/5",
-      "response_time_ms": 1618,
-      "input_tokens": 1547,
-      "output_tokens": 125,
+      "correct_count": "4/5",
+      "response_time_ms": 1931,
+      "input_tokens": 2222,
+      "output_tokens": 206,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002172,
-        "eur": 0.00020009,
-        "calculation": "1547 × $0.1/1M + 125 × $0.5/1M = $0.000217 × 0.921234 €/$ = €0.000200",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003252,
+        "eur": 0.00029959,
+        "calculation": "2222 × $0.1/1M + 206 × $0.5/1M = $0.000325 × 0.921234 €/$ = €0.000300",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -537,14 +577,14 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΣΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
-        "mailing_city": "ΑΓΙΟΙ ΑΝΑΡΓΥΡΟΙ",
-        "supply_number": "100070021214837309"
+        "mailing_city": "ΑΓ. ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "07451936"
       }
     },
     {
@@ -552,12 +592,16 @@
       "provider": "NRG",
       "form": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "street": "ΣΜΥΡΝΗΣ 14",
+        "street": "ΣΜΥΡΝΗΣ 22",
         "postal_code": "13561",
-        "city": "ΑΝΑΡΓΥΡΟΙ",
-        "supply_number": "1 07218437-09"
+        "city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1 07214837-09"
       },
       "warnings": [
+        {
+          "field": "street",
+          "message": "Η διεύθυνση παροχής (ΣΜΥΡΝΗΣ 22) διαφέρει από τη διεύθυνση αλληλογραφίας (ΣΜΥΡΝΗΣ 14). Η σύμβαση γίνεται στη διεύθυνση παροχής."
+        },
         {
           "field": "supply_number",
           "message": "Ο λογαριασμός δεν δείχνει το τελευταίο ψηφίο ελέγχου (11 αντί για 12 ψηφία). Συμπλήρωσέ το αν το ξέρεις."
@@ -565,21 +609,21 @@
       ],
       "correct": {
         "full_name": true,
-        "street": false,
+        "street": true,
         "postal_code": true,
-        "city": false,
-        "supply_number": false
+        "city": true,
+        "supply_number": true
       },
-      "correct_count": "2/5",
-      "response_time_ms": 1297,
-      "input_tokens": 1585,
-      "output_tokens": 116,
+      "correct_count": "5/5",
+      "response_time_ms": 1779,
+      "input_tokens": 2258,
+      "output_tokens": 210,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002165,
-        "eur": 0.00019945,
-        "calculation": "1585 × $0.1/1M + 116 × $0.5/1M = $0.000217 × 0.921234 €/$ = €0.000199",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003308,
+        "eur": 0.00030474,
+        "calculation": "2258 × $0.1/1M + 210 × $0.5/1M = $0.000331 × 0.921234 €/$ = €0.000305",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -589,14 +633,14 @@
       },
       "extracted_raw": {
         "full_name": "ΚΑΡΑΓΙΑΝΝΗ ΜΑΡΙΑ",
-        "supply_street": "ΣΜΥΡΝΗΣ 14",
+        "supply_street": "ΣΜΥΡΝΗΣ 22",
         "supply_postal_code": "13561",
         "supply_city": "",
-        "supply_area": "ΑΝΑΡΓΥΡΟΙ",
+        "supply_area": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
         "mailing_street": "ΣΜΥΡΝΗΣ 14",
         "mailing_postal_code": "13561",
-        "mailing_city": "ΑΝΑΡΓΥΡΟΙ",
-        "supply_number": "1-07218437-09"
+        "mailing_city": "ΑΓ.ΑΝΑΡΓΥΡΟΙ",
+        "supply_number": "1-07214837-09"
       }
     },
     {
@@ -606,7 +650,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
-        "city": "ΘΕΣΣΑΛΟΝΙΚΗΣ / ΚΑΛΑΜΑΡΙΑ",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
         "supply_number": "2 21849307-02 5"
       },
       "warnings": [],
@@ -614,19 +658,19 @@
         "full_name": true,
         "street": true,
         "postal_code": true,
-        "city": false,
+        "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1697,
-      "input_tokens": 1547,
-      "output_tokens": 145,
+      "correct_count": "5/5",
+      "response_time_ms": 2239,
+      "input_tokens": 2222,
+      "output_tokens": 263,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002272,
-        "eur": 0.0002093,
-        "calculation": "1547 × $0.1/1M + 145 × $0.5/1M = $0.000227 × 0.921234 €/$ = €0.000209",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003537,
+        "eur": 0.00032584,
+        "calculation": "2222 × $0.1/1M + 263 × $0.5/1M = $0.000354 × 0.921234 €/$ = €0.000326",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -638,7 +682,7 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
-        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
         "supply_area": "ΚΑΛΑΜΑΡΙΑ",
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
@@ -654,26 +698,31 @@
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
         "city": "ΚΑΛΑΜΑΡΙΑ",
-        "supply_number": "2 21849307-02 5"
+        "supply_number": "2268"
       },
-      "warnings": [],
+      "warnings": [
+        {
+          "field": "supply_number",
+          "message": "Ο αριθμός παροχής έχει 4 ψηφία, ενώ αναμένονται 12."
+        }
+      ],
       "correct": {
         "full_name": true,
         "street": true,
         "postal_code": true,
         "city": false,
-        "supply_number": true
+        "supply_number": false
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1309,
-      "input_tokens": 1585,
-      "output_tokens": 133,
+      "correct_count": "3/5",
+      "response_time_ms": 1786,
+      "input_tokens": 2258,
+      "output_tokens": 234,
       "api_calls": 1,
       "cost": {
-        "usd": 0.000225,
-        "eur": 0.00020728,
-        "calculation": "1585 × $0.1/1M + 133 × $0.5/1M = $0.000225 × 0.921234 €/$ = €0.000207",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003428,
+        "eur": 0.0003158,
+        "calculation": "2258 × $0.1/1M + 234 × $0.5/1M = $0.000343 × 0.921234 €/$ = €0.000316",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -690,7 +739,7 @@
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
         "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
-        "supply_number": "221849307-02-5"
+        "supply_number": "2268"
       }
     },
     {
@@ -712,15 +761,15 @@
         "supply_number": true
       },
       "correct_count": "4/5",
-      "response_time_ms": 1307,
-      "input_tokens": 1547,
-      "output_tokens": 131,
+      "response_time_ms": 1913,
+      "input_tokens": 2222,
+      "output_tokens": 239,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002202,
-        "eur": 0.00020286,
-        "calculation": "1547 × $0.1/1M + 131 × $0.5/1M = $0.000220 × 0.921234 €/$ = €0.000203",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003417,
+        "eur": 0.00031479,
+        "calculation": "2222 × $0.1/1M + 239 × $0.5/1M = $0.000342 × 0.921234 €/$ = €0.000315",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -737,7 +786,7 @@
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
         "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
-        "supply_number": "221849307-025"
+        "supply_number": "221849307-02 5"
       }
     },
     {
@@ -759,15 +808,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1734,
-      "input_tokens": 1547,
-      "output_tokens": 145,
+      "response_time_ms": 2309,
+      "input_tokens": 2222,
+      "output_tokens": 243,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002272,
-        "eur": 0.0002093,
-        "calculation": "1547 × $0.1/1M + 145 × $0.5/1M = $0.000227 × 0.921234 €/$ = €0.000209",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003437,
+        "eur": 0.00031663,
+        "calculation": "2222 × $0.1/1M + 243 × $0.5/1M = $0.000344 × 0.921234 €/$ = €0.000317",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -779,8 +828,8 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
-        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
-        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_city": "",
+        "supply_area": "ΘΕΣΣΑΛΟΝΙΚΗ",
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
         "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
@@ -791,62 +840,10 @@
       "file": "logariasmos_3__sideways.jpg",
       "provider": "Protergia",
       "form": {
-        "full_name": "ΓΕΩΡΓΙΑ ΑΜΠΑΡΕΖ-ΚΩΝΣΤΑΝΤΙΝΟΥ",
-        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
-        "postal_code": "55314",
-        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
-        "supply_number": "2218493075"
-      },
-      "warnings": [
-        {
-          "field": "supply_number",
-          "message": "Ο αριθμός παροχής έχει 10 ψηφία, ενώ αναμένονται 12."
-        }
-      ],
-      "correct": {
-        "full_name": false,
-        "street": true,
-        "postal_code": false,
-        "city": true,
-        "supply_number": false
-      },
-      "correct_count": "2/5",
-      "response_time_ms": 3446,
-      "input_tokens": 1547,
-      "output_tokens": 140,
-      "api_calls": 1,
-      "cost": {
-        "usd": 0.0002247,
-        "eur": 0.000207,
-        "calculation": "1547 × $0.1/1M + 140 × $0.5/1M = $0.000225 × 0.921234 €/$ = €0.000207",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
-        "price_checked": "2026-12-11",
-        "fx": {
-          "rate": 0.921234,
-          "date": "2026-12-10",
-          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
-        }
-      },
-      "extracted_raw": {
-        "full_name": "ΓΕΩΡΓΙΑ ΑΜΠΑΡΕΖ-ΚΩΝΣΤΑΝΤΙΝΟΥ",
-        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
-        "supply_postal_code": "55314",
-        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
-        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
-        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
-        "mailing_postal_code": "55314",
-        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
-        "supply_number": "2218493075"
-      }
-    },
-    {
-      "file": "logariasmos_3__tilt.jpg",
-      "provider": "Protergia",
-      "form": {
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "postal_code": "55134",
-        "city": "ΘΕΣΣΑΛΟΝΙΚΗΣ / ΚΑΛΑΜΑΡΙΑ",
+        "city": "ΚΑΛΑΜΑΡΙΑ",
         "supply_number": "2 21849307-02 5"
       },
       "warnings": [],
@@ -858,15 +855,15 @@
         "supply_number": true
       },
       "correct_count": "4/5",
-      "response_time_ms": 1749,
-      "input_tokens": 1585,
-      "output_tokens": 145,
+      "response_time_ms": 2090,
+      "input_tokens": 2222,
+      "output_tokens": 239,
       "api_calls": 1,
       "cost": {
-        "usd": 0.000231,
-        "eur": 0.00021281,
-        "calculation": "1585 × $0.1/1M + 145 × $0.5/1M = $0.000231 × 0.921234 €/$ = €0.000213",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003417,
+        "eur": 0.00031479,
+        "calculation": "2222 × $0.1/1M + 239 × $0.5/1M = $0.000342 × 0.921234 €/$ = €0.000315",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -878,7 +875,54 @@
         "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
         "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "supply_postal_code": "55134",
-        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
+        "supply_city": "",
+        "supply_area": "ΚΑΛΑΜΑΡΙΑ",
+        "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "mailing_postal_code": "55134",
+        "mailing_city": "ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "221849307-02-5"
+      }
+    },
+    {
+      "file": "logariasmos_3__tilt.jpg",
+      "provider": "Protergia",
+      "form": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "postal_code": "55134",
+        "city": "ΘΕΣΣΑΛΟΝΙΚΗ / ΚΑΛΑΜΑΡΙΑ",
+        "supply_number": "2 21849307-02 5"
+      },
+      "warnings": [],
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2291,
+      "input_tokens": 2258,
+      "output_tokens": 263,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0003573,
+        "eur": 0.00032916,
+        "calculation": "2258 × $0.1/1M + 263 × $0.5/1M = $0.000357 × 0.921234 €/$ = €0.000329",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "extracted_raw": {
+        "full_name": "ΓΕΩΡΓΙΑΔΗΣ ΑΝΔΡΕΑΣ-ΚΩΝΣΤΑΝΤΙΝΟΣ",
+        "supply_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
+        "supply_postal_code": "55134",
+        "supply_city": "ΘΕΣΣΑΛΟΝΙΚΗ",
         "supply_area": "ΚΑΛΑΜΑΡΙΑ",
         "mailing_street": "ΜΑΚΕΔΟΝΙΑΣ 41",
         "mailing_postal_code": "55134",
@@ -888,10 +932,11 @@
     }
   ],
   "totals": {
-    "fields_correct": "72/90",
-    "input_tokens": 27918,
-    "output_tokens": 2250,
-    "usd": 0.0039168,
-    "eur": 0.00360827
-  }
+    "fields_correct": "80/90",
+    "input_tokens": 40068,
+    "output_tokens": 3865,
+    "usd": 0.0059393,
+    "eur": 0.00547151
+  },
+  "rescored_at": "2026-12-12T17:23:15+00:00"
 }

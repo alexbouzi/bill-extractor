@@ -2,8 +2,8 @@
   "model": "gemini-3.8-flash",
   "test_set": "private",
   "max_edge_px": 1000,
-  "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:11:49+00:00",
+  "prompt_version": "extract_v4",
+  "run_at": "2026-12-12T17:28:11+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
@@ -16,14 +16,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2490,
-      "input_tokens": 1674,
-      "output_tokens": 138,
+      "response_time_ms": 4153,
+      "end_to_end_ms": 4654,
+      "input_tokens": 1761,
+      "output_tokens": 153,
       "api_calls": 1,
       "cost": {
-        "usd": 0.001773,
-        "eur": 0.00163335,
-        "calculation": "1674 × $0.75/1M + 138 × $3.75/1M = $0.001773 × 0.921234 €/$ = €0.001633",
+        "usd": 0.0018945,
+        "eur": 0.00174528,
+        "calculation": "1761 × $0.75/1M + 153 × $3.75/1M = $0.001895 × 0.921234 €/$ = €0.001745",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -45,14 +46,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2790,
-      "input_tokens": 1674,
-      "output_tokens": 128,
+      "response_time_ms": 3369,
+      "end_to_end_ms": 3856,
+      "input_tokens": 1761,
+      "output_tokens": 143,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0017355,
-        "eur": 0.0015988,
-        "calculation": "1674 × $0.75/1M + 128 × $3.75/1M = $0.001736 × 0.921234 €/$ = €0.001599",
+        "usd": 0.001857,
+        "eur": 0.00171073,
+        "calculation": "1761 × $0.75/1M + 143 × $3.75/1M = $0.001857 × 0.921234 €/$ = €0.001711",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -74,14 +76,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 3920,
-      "input_tokens": 1674,
-      "output_tokens": 129,
+      "response_time_ms": 2422,
+      "end_to_end_ms": 2904,
+      "input_tokens": 1761,
+      "output_tokens": 144,
       "api_calls": 1,
       "cost": {
-        "usd": 0.00173925,
-        "eur": 0.00160226,
-        "calculation": "1674 × $0.75/1M + 129 × $3.75/1M = $0.001739 × 0.921234 €/$ = €0.001602",
+        "usd": 0.00186075,
+        "eur": 0.00171419,
+        "calculation": "1761 × $0.75/1M + 144 × $3.75/1M = $0.001861 × 0.921234 €/$ = €0.001714",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -105,14 +108,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2404,
-      "input_tokens": 1674,
-      "output_tokens": 135,
+      "response_time_ms": 2239,
+      "end_to_end_ms": 2723,
+      "input_tokens": 1761,
+      "output_tokens": 151,
       "api_calls": 1,
       "cost": {
-        "usd": 0.00176175,
-        "eur": 0.00162298,
-        "calculation": "1674 × $0.75/1M + 135 × $3.75/1M = $0.001762 × 0.921234 €/$ = €0.001623",
+        "usd": 0.001887,
+        "eur": 0.00173837,
+        "calculation": "1761 × $0.75/1M + 151 × $3.75/1M = $0.001887 × 0.921234 €/$ = €0.001738",
         "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, introductory rate until 2026-12-31; from 2027-01-01: $1.50 / $7.50)",
         "price_checked": "2026-12-11",
         "fx": {
@@ -126,9 +130,9 @@
   ],
   "totals": {
     "fields_correct": "20/20",
-    "input_tokens": 6696,
-    "output_tokens": 530,
-    "usd": 0.0070095,
-    "eur": 0.00645739
+    "input_tokens": 7044,
+    "output_tokens": 591,
+    "usd": 0.00749925,
+    "eur": 0.00690857
   }
 }

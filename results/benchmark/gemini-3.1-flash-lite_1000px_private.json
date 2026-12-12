@@ -1,30 +1,30 @@
 {
-  "model": "gpt-6-luna",
+  "model": "gemini-3.1-flash-lite",
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:32:15+00:00",
+  "run_at": "2026-12-11T14:11:32+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
-        "full_name": false,
+        "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "3/5",
-      "response_time_ms": 1838,
-      "input_tokens": 1355,
-      "output_tokens": 152,
+      "correct_count": "5/5",
+      "response_time_ms": 1843,
+      "input_tokens": 1674,
+      "output_tokens": 186,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002115,
-        "eur": 0.00019484,
-        "calculation": "1355 × $0.1/1M + 152 × $0.5/1M = $0.000211 × 0.921234 €/$ = €0.000195",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0006975,
+        "eur": 0.00064256,
+        "calculation": "1674 × $0.25/1M + 186 × $1.5/1M = $0.000697 × 0.921234 €/$ = €0.000643",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; preview model)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -38,22 +38,22 @@
       "file": "IMG_0639.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
-        "full_name": false,
+        "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "3/5",
-      "response_time_ms": 1294,
-      "input_tokens": 1355,
-      "output_tokens": 129,
+      "correct_count": "5/5",
+      "response_time_ms": 1615,
+      "input_tokens": 1674,
+      "output_tokens": 165,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002,
-        "eur": 0.00018425,
-        "calculation": "1355 × $0.1/1M + 129 × $0.5/1M = $0.000200 × 0.921234 €/$ = €0.000184",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.000666,
+        "eur": 0.00061354,
+        "calculation": "1674 × $0.25/1M + 165 × $1.5/1M = $0.000666 × 0.921234 €/$ = €0.000614",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; preview model)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -61,30 +61,28 @@
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
       },
-      "warning_fields": [
-        "supply_number"
-      ]
+      "warning_fields": []
     },
     {
       "file": "IMG_0640.JPEG",
       "provider": "Protergia GAS bill (negative test: no electricity supply number)",
       "correct": {
-        "full_name": false,
+        "full_name": true,
         "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "4/5",
-      "response_time_ms": 1519,
-      "input_tokens": 1355,
-      "output_tokens": 152,
+      "correct_count": "5/5",
+      "response_time_ms": 1499,
+      "input_tokens": 1674,
+      "output_tokens": 165,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002115,
-        "eur": 0.00019484,
-        "calculation": "1355 × $0.1/1M + 152 × $0.5/1M = $0.000211 × 0.921234 €/$ = €0.000195",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.000666,
+        "eur": 0.00061354,
+        "calculation": "1674 × $0.25/1M + 165 × $1.5/1M = $0.000666 × 0.921234 €/$ = €0.000614",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; preview model)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -100,22 +98,22 @@
       "file": "IMG_0641.JPEG",
       "provider": "ΔΕΗ (photo of screen)",
       "correct": {
-        "full_name": false,
-        "street": false,
+        "full_name": true,
+        "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": false
+        "supply_number": true
       },
-      "correct_count": "2/5",
-      "response_time_ms": 1467,
-      "input_tokens": 1355,
-      "output_tokens": 146,
+      "correct_count": "5/5",
+      "response_time_ms": 2401,
+      "input_tokens": 1674,
+      "output_tokens": 171,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0002085,
-        "eur": 0.00019208,
-        "calculation": "1355 × $0.1/1M + 146 × $0.5/1M = $0.000208 × 0.921234 €/$ = €0.000192",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.000675,
+        "eur": 0.00062183,
+        "calculation": "1674 × $0.25/1M + 171 × $1.5/1M = $0.000675 × 0.921234 €/$ = €0.000622",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; preview model)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -127,10 +125,11 @@
     }
   ],
   "totals": {
-    "fields_correct": "12/20",
-    "input_tokens": 5420,
-    "output_tokens": 579,
-    "usd": 0.0008315,
-    "eur": 0.00076601
-  }
+    "fields_correct": "20/20",
+    "input_tokens": 6696,
+    "output_tokens": 687,
+    "usd": 0.0027045,
+    "eur": 0.00249147
+  },
+  "rescored_at": "2026-12-12T17:23:16+00:00"
 }

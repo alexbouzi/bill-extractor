@@ -1,30 +1,30 @@
 {
-  "model": "gpt-6.1-terra",
+  "model": "claude-haiku-5-5",
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:32:37+00:00",
+  "run_at": "2026-12-11T14:12:05+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
       "provider": "Protergia (photo of screen)",
       "correct": {
         "full_name": false,
-        "street": true,
+        "street": false,
         "postal_code": true,
         "city": true,
         "supply_number": false
       },
-      "correct_count": "3/5",
-      "response_time_ms": 4757,
-      "input_tokens": 1355,
-      "output_tokens": 306,
+      "correct_count": "2/5",
+      "response_time_ms": 2722,
+      "input_tokens": 2042,
+      "output_tokens": 242,
       "api_calls": 1,
       "cost": {
-        "usd": 0.002885,
-        "eur": 0.00265776,
-        "calculation": "1355 × $1.0/1M + 306 × $5.0/1M = $0.002885 × 0.921234 €/$ = €0.002658",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003252,
+        "eur": 0.00029959,
+        "calculation": "2042 × $0.1/1M + 242 × $0.5/1M = $0.000325 × 0.921234 €/$ = €0.000300",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -32,7 +32,9 @@
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
       },
-      "warning_fields": []
+      "warning_fields": [
+        "supply_number"
+      ]
     },
     {
       "file": "IMG_0639.JPEG",
@@ -45,15 +47,15 @@
         "supply_number": false
       },
       "correct_count": "3/5",
-      "response_time_ms": 5944,
-      "input_tokens": 1355,
-      "output_tokens": 389,
+      "response_time_ms": 1963,
+      "input_tokens": 2042,
+      "output_tokens": 240,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0033,
-        "eur": 0.00304007,
-        "calculation": "1355 × $1.0/1M + 389 × $5.0/1M = $0.003300 × 0.921234 €/$ = €0.003040",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003242,
+        "eur": 0.00029866,
+        "calculation": "2042 × $0.1/1M + 240 × $0.5/1M = $0.000324 × 0.921234 €/$ = €0.000299",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -61,7 +63,9 @@
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
       },
-      "warning_fields": []
+      "warning_fields": [
+        "postal_code"
+      ]
     },
     {
       "file": "IMG_0640.JPEG",
@@ -71,18 +75,18 @@
         "street": true,
         "postal_code": true,
         "city": true,
-        "supply_number": true
+        "supply_number": false
       },
-      "correct_count": "4/5",
-      "response_time_ms": 4189,
-      "input_tokens": 1355,
-      "output_tokens": 233,
+      "correct_count": "3/5",
+      "response_time_ms": 2032,
+      "input_tokens": 2042,
+      "output_tokens": 271,
       "api_calls": 1,
       "cost": {
-        "usd": 0.00252,
-        "eur": 0.00232151,
-        "calculation": "1355 × $1.0/1M + 233 × $5.0/1M = $0.002520 × 0.921234 €/$ = €0.002322",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003397,
+        "eur": 0.00031294,
+        "calculation": "2042 × $0.1/1M + 271 × $0.5/1M = $0.000340 × 0.921234 €/$ = €0.000313",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -98,22 +102,22 @@
       "file": "IMG_0641.JPEG",
       "provider": "ΔΕΗ (photo of screen)",
       "correct": {
-        "full_name": true,
+        "full_name": false,
         "street": false,
         "postal_code": true,
         "city": true,
-        "supply_number": true
+        "supply_number": false
       },
-      "correct_count": "4/5",
-      "response_time_ms": 5179,
-      "input_tokens": 1355,
-      "output_tokens": 366,
+      "correct_count": "2/5",
+      "response_time_ms": 1674,
+      "input_tokens": 2042,
+      "output_tokens": 246,
       "api_calls": 1,
       "cost": {
-        "usd": 0.003185,
-        "eur": 0.00293413,
-        "calculation": "1355 × $1.0/1M + 366 × $5.0/1M = $0.003185 × 0.921234 €/$ = €0.002934",
-        "price_source": "https://developers.openai.com/api/docs/pricing (standard tier)",
+        "usd": 0.0003272,
+        "eur": 0.00030143,
+        "calculation": "2042 × $0.1/1M + 246 × $0.5/1M = $0.000327 × 0.921234 €/$ = €0.000301",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (prompts <= 100K tokens)",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -121,14 +125,17 @@
           "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
         }
       },
-      "warning_fields": []
+      "warning_fields": [
+        "street"
+      ]
     }
   ],
   "totals": {
-    "fields_correct": "14/20",
-    "input_tokens": 5420,
-    "output_tokens": 1294,
-    "usd": 0.01189,
-    "eur": 0.01095347
-  }
+    "fields_correct": "10/20",
+    "input_tokens": 8168,
+    "output_tokens": 999,
+    "usd": 0.0013163,
+    "eur": 0.00121262
+  },
+  "rescored_at": "2026-12-12T17:23:16+00:00"
 }

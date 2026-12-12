@@ -1,9 +1,9 @@
 {
-  "model": "gemini-3.5-flash-lite",
+  "model": "claude-sonnet-5-5",
   "test_set": "private",
   "max_edge_px": 1000,
   "prompt_version": "extract_v3",
-  "run_at": "2026-12-11T14:11:20+00:00",
+  "run_at": "2026-12-11T14:12:16+00:00",
   "bills": [
     {
       "file": "IMG_0638.JPEG",
@@ -16,15 +16,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1693,
-      "input_tokens": 1674,
-      "output_tokens": 176,
+      "response_time_ms": 2431,
+      "input_tokens": 2042,
+      "output_tokens": 246,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0009422,
-        "eur": 0.00086799,
-        "calculation": "1674 × $0.3/1M + 176 × $2.5/1M = $0.000942 × 0.921234 €/$ = €0.000868",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "usd": 0.006544,
+        "eur": 0.00602856,
+        "calculation": "2042 × $2.0/1M + 246 × $10.0/1M = $0.006544 × 0.921234 €/$ = €0.006029",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -45,15 +45,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 2476,
-      "input_tokens": 1674,
-      "output_tokens": 176,
+      "response_time_ms": 1954,
+      "input_tokens": 2042,
+      "output_tokens": 218,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0009422,
-        "eur": 0.00086799,
-        "calculation": "1674 × $0.3/1M + 176 × $2.5/1M = $0.000942 × 0.921234 €/$ = €0.000868",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "usd": 0.006264,
+        "eur": 0.00577061,
+        "calculation": "2042 × $2.0/1M + 218 × $10.0/1M = $0.006264 × 0.921234 €/$ = €0.005771",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -67,22 +67,22 @@
       "file": "IMG_0640.JPEG",
       "provider": "Protergia GAS bill (negative test: no electricity supply number)",
       "correct": {
-        "full_name": true,
+        "full_name": false,
         "street": true,
         "postal_code": true,
         "city": true,
         "supply_number": true
       },
-      "correct_count": "5/5",
-      "response_time_ms": 1626,
-      "input_tokens": 1674,
-      "output_tokens": 165,
+      "correct_count": "4/5",
+      "response_time_ms": 2132,
+      "input_tokens": 2042,
+      "output_tokens": 254,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0009147,
-        "eur": 0.00084265,
-        "calculation": "1674 × $0.3/1M + 165 × $2.5/1M = $0.000915 × 0.921234 €/$ = €0.000843",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "usd": 0.006624,
+        "eur": 0.00610225,
+        "calculation": "2042 × $2.0/1M + 254 × $10.0/1M = $0.006624 × 0.921234 €/$ = €0.006102",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -105,15 +105,15 @@
         "supply_number": true
       },
       "correct_count": "5/5",
-      "response_time_ms": 1148,
-      "input_tokens": 1674,
-      "output_tokens": 171,
+      "response_time_ms": 2101,
+      "input_tokens": 2042,
+      "output_tokens": 238,
       "api_calls": 1,
       "cost": {
-        "usd": 0.0009297,
-        "eur": 0.00085647,
-        "calculation": "1674 × $0.3/1M + 171 × $2.5/1M = $0.000930 × 0.921234 €/$ = €0.000856",
-        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard)",
+        "usd": 0.006464,
+        "eur": 0.00595486,
+        "calculation": "2042 × $2.0/1M + 238 × $10.0/1M = $0.006464 × 0.921234 €/$ = €0.005955",
+        "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
         "price_checked": "2026-12-11",
         "fx": {
           "rate": 0.921234,
@@ -125,10 +125,11 @@
     }
   ],
   "totals": {
-    "fields_correct": "20/20",
-    "input_tokens": 6696,
-    "output_tokens": 688,
-    "usd": 0.0037288,
-    "eur": 0.0034351
-  }
+    "fields_correct": "19/20",
+    "input_tokens": 8168,
+    "output_tokens": 956,
+    "usd": 0.025896,
+    "eur": 0.02385628
+  },
+  "rescored_at": "2026-12-12T17:23:16+00:00"
 }
