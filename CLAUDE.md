@@ -53,4 +53,4 @@ Read only the file you need; this map says which.
 - Tests never call a real API: use the fakes in `tests/fakes.py`.
 - Supply (property) address wins over mailing address: the contract is for the supply.
 - Keep token use low: page 1 only by default, shrink images, never enlarge.
-- Code and comments in English; user-facing text and docs in Greek.
+- Code and comments in English; UI and docs in Greek; README.md in English.
