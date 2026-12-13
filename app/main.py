@@ -65,7 +65,24 @@ def extract(file: UploadFile = File(...)):
              len(m["errors"]), ",".join(sorted({w["field"] for w in result["warnings"]})) or "-",
              m["document_type"] or "-", m["input_tokens"], m["output_tokens"], (m["cost"] or {}).get("eur"),
              m["cost_complete"], m["response_time_ms"], m["model_time_ms"])
-    return result
+    if m["errors"] or m["escalation_error"]:
+        log.warning("extract id=%s model_errors=%r escalation_error=%r", rid, m["errors"], m["escalation_error"])
+    return _for_the_page(result)
+
+
+def _for_the_page(result: dict) -> dict:
+    """The page gets which models failed, not the error texts: those stay in the server log."""
+    m = result["meta"]
+    failed = []  # models of the fallback chain that failed before one answered (the first "ok")
+    for a in m["attempts"]:
+        if a["outcome"] == "ok":
+            break
+        if not a.get("step"):
+            failed.append(a["model"])
+    meta = {k: v for k, v in m.items() if k not in ("errors", "attempts", "escalation_error")}
+    meta |= {"failed_models": failed, "escalation_failed": bool(m["escalation_error"]),
+             "attempts": [{k: a[k] for k in ("model", "step", "outcome", "ms") if k in a} for a in m["attempts"]]}
+    return {**result, "meta": meta}
 
 
 def _reject(status: int, message: str, fields: list[str] = (), confirm: str | None = None):

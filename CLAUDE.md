@@ -41,6 +41,7 @@ Read only the file you need; this map says which.
 - App logs one line per upload: `extract id=<request_id> kind pages model called escalated failed_models warnings tokens eur time_ms model_ms`. No personal data in logs.
 - The UI meta, the error message shown to the user and the stored submission carry the same `request_id` (= `extraction_id`).
 - `meta.attempts` lists every model call (model, ok/error, ms; `step: more_pages` for a failed page-2+ read); `cost_complete=false` means the cost may be too low: a failed call may have been billed, or a call had no token counts or no price.
+- Error texts of failed models stay in the log (`model_errors=`); the page gets only `failed_models` and `escalation_failed` (`app/main.py::_for_the_page`).
 - One extraction has a 45 s deadline (`pipeline.DEADLINE_S`); models without a key are skipped. Error text never contains the model's answer (PII).
 
 ## Commands

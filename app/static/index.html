@@ -117,7 +117,7 @@ $("file").addEventListener("change", async () => {
     $("meta").textContent = `${m.model} · ${m.response_time_ms} ms · ${m.input_tokens} in / ${m.output_tokens} out tokens`
       + (c ? ` · €${c.eur.toFixed(5)}` : "") + (m.cost_complete ? "" : " (ίσως λείπει το κόστος κάποιας κλήσης)")
       + (m.escalated.length ? ` · ξαναδιαβάστηκε από ισχυρότερο μοντέλο (${m.escalated.join(", ")})` : "")
-      + (m.errors.length ? ` · εφεδρικό μοντέλο (${m.errors.length} αποτυχία)` : "");
+      + (m.failed_models.length ? ` · εφεδρικό μοντέλο (${m.failed_models.length} αποτυχία)` : "");
   } catch (e) {
     if (mine !== reading) return;
     setStatus(e.message.includes("με το χέρι") ? e.message

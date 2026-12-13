@@ -114,3 +114,14 @@ def test_log_line_has_measurements_but_no_personal_data(client, caplog):
     assert "called=fake" in line and "tokens=1000/100" in line and "warnings=" in line
     for personal in ("ΚΑΡΑΓΙΑΝΝΗ", "ΣΜΥΡΝΗΣ", "13561", "07214837"):
         assert personal not in line
+
+
+def test_page_gets_failed_model_names_not_error_texts(client, monkeypatch):
+    monkeypatch.setenv("EXTRACTOR_FALLBACK_MODEL", "backup")
+    monkeypatch.setenv("EXTRACTOR_ESCALATION_MODEL", "")
+    monkeypatch.setattr(pipeline, "get_provider",
+                        lambda m, retries=None, **kw: Fixed(m, CLEAN) if m == "backup" else Down(m))
+    meta = upload(client)["meta"]
+    assert meta["failed_models"] == ["gemini-3.5-flash-lite"] and meta["escalation_failed"] is False
+    assert "errors" not in meta and "escalation_error" not in meta
+    assert all("error" not in a for a in meta["attempts"])
