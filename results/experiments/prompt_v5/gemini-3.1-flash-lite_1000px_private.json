@@ -1,0 +1,139 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "test_set": "private",
+  "max_edge_px": 1000,
+  "prompt_version": "extract_v5",
+  "run_at": "2026-12-13T14:27:32+00:00",
+  "bills": [
+    {
+      "file": "IMG_0638.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1824,
+      "end_to_end_ms": 3024,
+      "input_tokens": 1786,
+      "output_tokens": 205,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.000754,
+        "eur": 0.00069461,
+        "calculation": "1786 × $0.25/1M + 205 × $1.5/1M = $0.000754 × 0.921234 €/$ = €0.000695",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; stable model id gemini-3.1-flash-lite, status checked 2026-12-12 on /docs/models)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0639.JPEG",
+      "provider": "Protergia (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 2564,
+      "end_to_end_ms": 3051,
+      "input_tokens": 1786,
+      "output_tokens": 205,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.000754,
+        "eur": 0.00069461,
+        "calculation": "1786 × $0.25/1M + 205 × $1.5/1M = $0.000754 × 0.921234 €/$ = €0.000695",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; stable model id gemini-3.1-flash-lite, status checked 2026-12-12 on /docs/models)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    },
+    {
+      "file": "IMG_0640.JPEG",
+      "provider": "Protergia GAS bill (negative test: no electricity supply number)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1516,
+      "end_to_end_ms": 1995,
+      "input_tokens": 1786,
+      "output_tokens": 195,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.000739,
+        "eur": 0.00068079,
+        "calculation": "1786 × $0.25/1M + 195 × $1.5/1M = $0.000739 × 0.921234 €/$ = €0.000681",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; stable model id gemini-3.1-flash-lite, status checked 2026-12-12 on /docs/models)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": [
+        "document",
+        "supply_number"
+      ]
+    },
+    {
+      "file": "IMG_0641.JPEG",
+      "provider": "ΔΕΗ (photo of screen)",
+      "correct": {
+        "full_name": true,
+        "street": true,
+        "postal_code": true,
+        "city": true,
+        "supply_number": true
+      },
+      "correct_count": "5/5",
+      "response_time_ms": 1879,
+      "end_to_end_ms": 2357,
+      "input_tokens": 1786,
+      "output_tokens": 200,
+      "api_calls": 1,
+      "cost": {
+        "usd": 0.0007465,
+        "eur": 0.0006877,
+        "calculation": "1786 × $0.25/1M + 200 × $1.5/1M = $0.000746 × 0.921234 €/$ = €0.000688",
+        "price_source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier, standard; stable model id gemini-3.1-flash-lite, status checked 2026-12-12 on /docs/models)",
+        "price_checked": "2026-12-11",
+        "fx": {
+          "rate": 0.921234,
+          "date": "2026-12-10",
+          "source": "ECB euro reference rate 1 EUR = 1.0855 USD (https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml), inverted: 1/1.0855"
+        }
+      },
+      "warning_fields": []
+    }
+  ],
+  "totals": {
+    "fields_correct": "20/20",
+    "input_tokens": 7144,
+    "output_tokens": 805,
+    "usd": 0.0029935,
+    "eur": 0.00275771
+  }
+}
