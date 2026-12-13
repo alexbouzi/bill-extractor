@@ -33,7 +33,7 @@ PROMPT = load_prompt(PROMPT_VERSION)
 
 
 def _extract(data: bytes, model: str, max_edge: int, retries: int | None, deadline: float | None,
-             prompt_version: str) -> tuple[list, dict, list]:
+             prompt_version: str, attempts: list) -> tuple[list, dict, list]:
     provider = get_provider(model, retries, deadline=deadline)
     prompt, schema = load_prompt(prompt_version), schema_for(prompt_version)
     result = provider.extract(preprocess.to_images(data, max_edge, pages="first"), prompt, schema)
@@ -42,12 +42,14 @@ def _extract(data: bytes, model: str, max_edge: int, retries: int | None, deadli
 
     unsure = validate.missing_fields(form) or not validate.supply_label_ok(result.fields)
     if unsure and preprocess.page_count(data) > 1 and time_left(deadline) > MIN_CALL_S:
+        start = time.perf_counter()
         try:
             more = provider.extract(preprocess.to_images(data, max_edge, pages="all"), prompt, schema)
             calls.append(more)
             form, warnings = validate.build_form(more.fields)
-        except ExtractionError:
-            pass  # keep the page-1 answer and its warnings
+        except ExtractionError as e:  # keep the page-1 answer and its warnings, but record the failed call
+            attempts.append({"model": model, "step": "more_pages", "outcome": "error", "error": str(e),
+                             "ms": round((time.perf_counter() - start) * 1000)})
     return calls, form, warnings
 
 
@@ -73,7 +75,8 @@ def _first_that_answers(data: bytes, models: list[str], max_edge: int, errors: l
         retries = FAST_FAIL_RETRIES if i < len(models) - 1 else None
         try:
             return (model, *_attempt(attempts, model,
-                                     lambda: _extract(data, model, max_edge, retries, deadline, prompt_version)))
+                                     lambda: _extract(data, model, max_edge, retries, deadline, prompt_version,
+                                                      attempts)))
         except ExtractionError as e:
             errors.append(f"{model}: {e}")
     raise ExtractionError(" | ".join(errors))
@@ -140,7 +143,7 @@ def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escal
             try:
                 # The cheap answer is ready: one quick retry, not a long backoff, before falling back to it.
                 esc_calls, esc_form, esc_warnings = _attempt(attempts, escalation_model, lambda: _extract(
-                    data, escalation_model, max_edge, FAST_FAIL_RETRIES, deadline, prompt_version))
+                    data, escalation_model, max_edge, FAST_FAIL_RETRIES, deadline, prompt_version, attempts))
                 form, warnings = validate.merge_escalation(form, esc_form, esc_warnings)
                 calls += esc_calls
                 used = escalation_model
@@ -168,8 +171,10 @@ def run(data: bytes, model: str, max_edge: int = 1000, fallback_models=(), escal
             "input_tokens": sum(c.input_tokens for c in calls),
             "output_tokens": sum(c.output_tokens for c in calls),
             "cost": _total_cost(calls),
-            # A failed call may still have been billed (e.g. an unusable answer); its tokens are unknown.
-            "cost_complete": all(a["outcome"] == "ok" for a in attempts),
+            # False when the cost above may be too low: a failed call may still have been billed (e.g. an
+            # unusable answer), or a call came without token counts or without a known price.
+            "cost_complete": all(a["outcome"] == "ok" for a in attempts) and all(
+                c.usage_known and pricing.cost(c.model, c.input_tokens, c.output_tokens) for c in calls),
             "extra": [c.extra for c in calls if c.extra],
         },
     }

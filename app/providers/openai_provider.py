@@ -71,8 +71,9 @@ class OpenAIProvider:
         return ExtractionResult(
             fields=fields,
             model=self.model,
-            input_tokens=usage.input_tokens,
-            output_tokens=usage.output_tokens,  # already includes reasoning tokens
+            input_tokens=getattr(usage, "input_tokens", 0) or 0,
+            output_tokens=getattr(usage, "output_tokens", 0) or 0,  # already includes reasoning tokens
             latency_ms=latency_ms,
             extra={"reasoning_tokens": reasoning} if reasoning else {},
+            usage_known=getattr(usage, "input_tokens", None) is not None,
         )

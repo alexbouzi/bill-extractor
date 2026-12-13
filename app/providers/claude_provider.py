@@ -73,7 +73,8 @@ class ClaudeProvider:
         return ExtractionResult(
             fields=fields,
             model=self.model,
-            input_tokens=resp.usage.input_tokens,
-            output_tokens=resp.usage.output_tokens,
+            input_tokens=getattr(resp.usage, "input_tokens", 0) or 0,
+            output_tokens=getattr(resp.usage, "output_tokens", 0) or 0,
             latency_ms=latency_ms,
+            usage_known=getattr(resp.usage, "input_tokens", None) is not None,
         )

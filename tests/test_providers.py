@@ -170,3 +170,11 @@ def test_personal_data_in_a_bad_answer_reaches_no_response_log_or_database(clien
     if db.exists():
         seen += db.read_bytes().decode("utf-8", "ignore")
     assert not any(p in seen for p in PERSONAL)
+
+
+def test_gemini_without_usage_counts_marks_the_cost_unknown(monkeypatch):
+    from types import SimpleNamespace as NS
+    from app import pipeline
+    fake_gemini(monkeypatch, [NS(parsed=NRG, text="", usage_metadata=None)])
+    r = pipeline.run(make_pdf(), "gemini-3.5-flash-lite", 300, prompt_version="extract_v3")
+    assert r["meta"]["input_tokens"] == 0 and r["meta"]["cost_complete"] is False

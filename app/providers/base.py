@@ -21,6 +21,7 @@ class ExtractionResult:
     output_tokens: int          # billed output, thinking included
     latency_ms: int             # wall time of the API call only
     extra: dict = field(default_factory=dict)
+    usage_known: bool = True    # False: the API sent no token counts, so the cost of this call is unknown
 
 
 class Provider(Protocol):

@@ -57,7 +57,7 @@ META_KEYS = ("request_id", "model", "models_called", "escalated", "document_type
 
 def _measurements(meta: dict) -> dict:
     cost = meta.get("cost")
-    attempts = [{k: a[k] for k in ("model", "outcome", "ms") if k in a} for a in meta.get("attempts", [])]
+    attempts = [{k: a[k] for k in ("model", "step", "outcome", "ms") if k in a} for a in meta.get("attempts", [])]
     return ({k: meta[k] for k in META_KEYS if k in meta} | {"attempts": attempts}
             | {"cost_eur": cost.get("eur") if isinstance(cost, dict) else None})
 

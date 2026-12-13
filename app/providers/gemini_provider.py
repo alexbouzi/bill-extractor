@@ -72,6 +72,9 @@ class GeminiProvider:
             # Never the response text here: it may hold the customer's name and address.
             raise ExtractionError("Μη έγκυρη απάντηση από το Gemini (δεν ταιριάζει στο schema).")
         usage = resp.usage_metadata
+        if usage is None:  # the answer is usable, but its cost is not: say so instead of counting 0
+            return ExtractionResult(fields=resp.parsed, model=self.model, input_tokens=0, output_tokens=0,
+                                    latency_ms=latency_ms, usage_known=False)
         thoughts = usage.thoughts_token_count or 0
         # Implicit caching: part of the input may be billed at the lower cached rate. Recorded so the
         # cost we compute can be checked against the invoice; we price all input at the full rate.
@@ -83,4 +86,5 @@ class GeminiProvider:
             output_tokens=(usage.candidates_token_count or 0) + thoughts,  # thinking is billed as output
             latency_ms=latency_ms,
             extra={"thinking_tokens": thoughts, **({"cached_input_tokens": cached} if cached else {})},
+            usage_known=usage.prompt_token_count is not None,
         )

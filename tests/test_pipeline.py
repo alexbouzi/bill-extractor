@@ -124,3 +124,47 @@ def test_address_without_a_supply_label_reads_the_next_pages(monkeypatch):
     r = pipeline.run(make_pdf(3), "cheap", 300, prompt_version="extract_v5")
     assert p.images_seen == [1, 3]
     assert any(w["field"] == "street" and "παροχής" in w["message"] for w in r["warnings"])
+
+
+def test_nrg_supply_address_on_page_two_replaces_the_mailing_address_of_page_one(monkeypatch):
+    """Page 1 shows only the mailing address (ΣΜΥΡΝΗΣ 14); page 2 has the supply address (ΣΜΥΡΝΗΣ 22)."""
+    from app.schema import BillFieldsV5
+    page1 = BillFieldsV5(**NRG.model_dump() | {"supply_street": "ΣΜΥΡΝΗΣ 14"}, document_type="electricity",
+                         supply_address_label="Στοιχεία αποστολής")
+    pages = BillFieldsV5(**NRG.model_dump(), document_type="electricity", supply_address_label="Δ/νση Μετρητή")
+
+    class TwoPages(Fixed):
+        def extract(self, images, prompt, schema=None):
+            self.fields = page1 if len(images) == 1 else pages
+            return super().extract(images, prompt, schema)
+    p = TwoPages("cheap", page1)
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None, **kw: p)
+    r = pipeline.run(make_pdf(2), "cheap", 300, prompt_version="extract_v5")
+    assert p.images_seen == [1, 2]
+    assert r["form"]["street"] == "ΣΜΥΡΝΗΣ 22"
+    assert not any("Στοιχεία αποστολής" in w["message"] for w in r["warnings"])
+
+
+def test_failed_next_pages_read_keeps_page_one_and_is_recorded(monkeypatch):
+    from app.providers import ExtractionError
+
+    class PageOneOnly(Fixed):
+        def extract(self, images, prompt, schema=None):
+            if len(images) > 1:
+                raise ExtractionError("503")
+            return super().extract(images, prompt, schema)
+    p = PageOneOnly("gemini-3.5-flash-lite", CLEAN.model_copy(update={"supply_number": ""}))
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None, **kw: p)
+    r = pipeline.run(make_pdf(3), "gemini-3.5-flash-lite", 300)
+    assert r["form"]["full_name"] == CLEAN.full_name  # the page-1 answer is still shown
+    assert [(a.get("step"), a["outcome"]) for a in r["meta"]["attempts"]] == [("more_pages", "error"), (None, "ok")]
+    assert r["meta"]["cost_complete"] is False  # the failed call may have been billed
+
+
+def test_cost_is_complete_only_when_every_call_has_usage_and_a_price(monkeypatch):
+    p = Fixed("gemini-3.5-flash-lite", CLEAN)
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None, **kw: p)
+    assert pipeline.run(make_pdf(), "gemini-3.5-flash-lite", 300)["meta"]["cost_complete"] is True
+    unpriced = Fixed("model-without-price", CLEAN)
+    monkeypatch.setattr(pipeline, "get_provider", lambda m, retries=None, **kw: unpriced)
+    assert pipeline.run(make_pdf(), "model-without-price", 300)["meta"]["cost_complete"] is False
