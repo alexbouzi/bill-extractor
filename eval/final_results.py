@@ -1,4 +1,4 @@
-"""Deliverable of Part A: the 3 exercise bills through the app's own configuration.
+"""Deliverable of Part A: the 3 sample bills through the app's own configuration.
 
 Writes results/final_3_bills.json: per bill the form, response time, input/output tokens and the
 cost in EUR from the provider's public price list, with the calculation written out.

@@ -4,7 +4,7 @@
 
 A user uploads a Greek electricity bill (PDF, JPG or PNG). A language model, called through an API, pre-fills the contract form: Full name (Ονοματεπώνυμο), Address (Διεύθυνση), Postal code (ΤΚ), City / Area (Πόλη / Περιοχή) and Supply number (Αριθμός παροχής). The user sees the bill next to the form, checks the fields marked in yellow, corrects them and submits.
 
-> The app UI and the detailed docs are in Greek, like the users, the bills and the brief. Part B answers: [`docs/PART_B.md`](docs/PART_B.md) / [`docs/PART_B.pdf`](docs/PART_B.pdf).
+> The app UI and the detailed docs are in Greek, like the users, the bills and the specification. Part B answers: [`docs/PART_B.md`](docs/PART_B.md) / [`docs/PART_B.pdf`](docs/PART_B.pdf).
 
 | Deliverable | Where |
 |---|---|
@@ -53,11 +53,11 @@ Open http://127.0.0.1:8001. If the port is taken by another program, change the 
 
 ## How it was tested
 Not only on the 3 PDFs. Every model ran on the same **25 tests (125 fields)**:
-- the **3 PDFs** of the exercise
+- the **3 sample PDFs**
 - **18 synthetic "phone photos"** made from the same PDFs: tilt, perspective, blur, shadow, rotated 90°, and a "bad photo" with all of them
 - **4 real bills** photographed by us, one of them a gas bill as a negative test.
 
-The exercise files and the real bills are not in the repo ([`samples/README.md`](samples/README.md)). For the real bills only the scores are published.
+The sample PDFs and the real bills are not in the repo ([`samples/README.md`](samples/README.md)). For the real bills only the scores are published.
 
 ```powershell
 .venv\Scripts\python -m pytest -q                       # offline tests, no API calls (also run on GitHub Actions)

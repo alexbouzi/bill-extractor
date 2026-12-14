@@ -15,10 +15,10 @@ from eval import simulate
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 BENCH = RESULTS / "benchmark"
-BILLS_PER_MONTH = 30_000  # ~1,000 bills/day, the volume in the brief
-# Columns: the 24 electricity cases come from 6 source bills (3 exercise PDFs, 3 real photos);
+BILLS_PER_MONTH = 30_000  # ~1,000 bills/day, the volume in the specification
+# Columns: the 24 electricity cases come from 6 source bills (3 sample PDFs, 3 real photos);
 # the 18 synthetic photos are made from the 3 PDFs, so they are not independent of them.
-GROUPS = {"samples": "PDF άσκησης (3)", "variants": "Συνθετικές φωτο από τα ίδια PDF (18)",
+GROUPS = {"samples": "PDF δείγματα (3)", "variants": "Συνθετικές φωτο από τα ίδια PDF (18)",
           "private": "Πραγματικές φωτο ρεύματος (3)", "negative": "Αρνητικό τεστ: αέριο (1)"}
 FIELDS = {"full_name": "Όνομα", "street": "Διεύθυνση", "postal_code": "ΤΚ", "city": "Πόλη", "supply_number": "Αρ. παροχής"}
 PRICE_NOTES = {"gemini-3.8-flash": "εισαγωγική τιμή έως 31/12/2026, διπλάσια από 1/1/2027",
@@ -95,7 +95,7 @@ def main():
            "Όλα τα μοντέλα με το ίδιο prompt v3, για δίκαιη σύγκριση. Η εφαρμογή χρησιμοποιεί πλέον το v5, που δοκιμάστηκε "
            "στα δύο μοντέλα της στρατηγικής: [`experiments/prompt_v5`](experiments/prompt_v5/README.md).",
            "", "**Τα τεστ.** 25 αρχεία: 24 περιπτώσεις λογαριασμού ρεύματος (120 πεδία) από 6 αρχικούς λογαριασμούς, "
-           "τα 3 PDF της άσκησης και 3 πραγματικές φωτογραφίες, και 1 λογαριασμός αερίου ως αρνητικό τεστ. "
+           "τα 3 δείγματα PDF και 3 πραγματικές φωτογραφίες, και 1 λογαριασμός αερίου ως αρνητικό τεστ. "
            "Οι 18 συνθετικές φωτογραφίες είναι παραλλαγές των ίδιων 3 PDF, άρα δεν είναι ανεξάρτητα δείγματα. "
            "Χρόνος, κόστος και «πλήρως σωστοί» μετρούν και τα 25 αρχεία.",
            "", "**Σιωπηλά λάθη** = λάθος πεδίο χωρίς κίτρινη προειδοποίηση στη φόρμα: ο υπάλληλος δεν έχει λόγο να το ελέγξει. "
