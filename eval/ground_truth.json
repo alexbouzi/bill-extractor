@@ -1,5 +1,5 @@
 {
-  "_note": "Manually verified against all pages of each bill. Lists = accepted spellings. supply_number compared by digits only.",
+  "_note": "Read from all pages of each bill by Claude Opus (not one of the compared models; the app uses Gemini); checked 14/12/2026 by a second zoomed reading, against 375 stored answers of 7 models from 3 companies, and postal codes against public lists. See docs/DECISIONS.md. Lists = accepted spellings. supply_number compared by digits only.",
   "logariasmos_1.pdf": {
     "provider": "ΔΕΗ",
     "full_name": ["ΠΑΠΑΔΑΚΗΣ ΝΙΚΟΛΑΟΣ"],
